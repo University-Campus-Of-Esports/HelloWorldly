@@ -1,0 +1,10 @@
+{
+  "id": "net-4-1", "title": "DNS, HTTP and HTTPS", "introduction": "Loading a web page combines name resolution, transport and application protocols.", "content": "lesson-4-1.md",
+  "learningOutcomes": ["Describe DNS name resolution.", "Explain what HTTPS adds to HTTP."],
+  "keyTerms": [{ "term": "DNS", "definition": "The Domain Name System, which finds records associated with names." }, { "term": "HTTPS", "definition": "HTTP protected in transit by Transport Layer Security." }],
+  "visuals": [{ "id": "web-request", "kind": "video", "src": "assets/web-request.webm", "poster": "assets/web-request.png", "captions": "assets/web-request.vtt", "alt": "A browser uses DNS to find an address, sends an HTTPS request and receives a page.", "caption": "Several network services work together to load a page.", "description": "The browser asks for the address of a domain name. DNS returns an IP address. The browser sends an HTTPS request to that server. The server returns the page." }],
+  "activities": [
+    { "id": "net-4-1-a1", "type": "multiple-choice", "question": "What does DNS commonly provide to a browser?", "options": ["An IP address associated with a domain name", "A new monitor resolution", "A physical cable", "A user password"], "correctIndex": 0, "explanation": "DNS resolves human-friendly domain names to records that commonly include IP addresses." },
+    { "id": "net-4-1-a2", "type": "true-false", "question": "HTTPS uses encryption to protect HTTP traffic in transit.", "correct": true, "explanation": "HTTPS carries HTTP over TLS, providing encryption and server authentication when correctly configured." }
+  ]
+}

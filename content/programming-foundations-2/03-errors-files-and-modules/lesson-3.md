@@ -6,14 +6,18 @@ Validation errors are expected outcomes and should produce useful messages. Inte
 
 Use structured error handling where the language supports it:
 
-```text
-try
-    text = read file
-    tasks = parse and validate text
-catch file-not-found
-    offer to create an empty task list
-catch invalid-data
-    report which data could not be read
+```python
+import json
+from pathlib import Path
+
+try:
+    text = Path("tasks.json").read_text()
+    tasks = json.loads(text)
+except FileNotFoundError:
+    tasks = []
+except json.JSONDecodeError as error:
+    print(f"The task file is invalid: {error}")
+print(f"Tasks available: {len(tasks)}")
 ```
 
 Clean up resources such as open files even when an operation fails.

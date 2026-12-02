@@ -1,0 +1,44 @@
+[
+  {
+    "courseId": "csharp-introduction",
+    "language": "csharp",
+    "source": "int total = 4 + 3; Console.WriteLine($\"Total: {total}\");",
+    "expectedOutput": "Total: 7"
+  },
+  {
+    "courseId": "csharp-introduction",
+    "language": "csharp",
+    "source": "int score = 0; for (int round = 1; round <= 3; round++) score += round; Console.WriteLine(score >= 6 ? \"Pass\" : \"Try again\");",
+    "expectedOutput": "Pass"
+  },
+  {
+    "courseId": "cpp-introduction",
+    "language": "cpp",
+    "source": "int total = 4 + 3; std::cout << \"Total: \" << total;",
+    "expectedOutput": "Total: 7"
+  },
+  {
+    "courseId": "unity-csharp-intermediate",
+    "language": "csharp",
+    "source": "using UnityEngine; float speed = 3f; Debug.Log($\"Speed: {speed}\");",
+    "expectedOutput": "[Unity LOG] Speed: 3"
+  },
+  {
+    "courseId": "unreal-cpp-intermediate",
+    "language": "cpp",
+    "source": "int32 Score = 7; UE_LOG(LogTemp, Display, TEXT(\"Score: %d\"), Score);",
+    "expectedOutput": "[Unreal DISPLAY] Score: 7"
+  },
+  {
+    "courseId": "cpp-fundamentals",
+    "language": "cpp",
+    "source": "int32 Health = 100; UE_LOG(LogTemp, Display, TEXT(\"Health: %d\"), Health);",
+    "expectedOutput": "[Unreal DISPLAY] Health: 100"
+  },
+  {
+    "courseId": "unity-csharp-fundamentals",
+    "language": "csharp",
+    "source": "int score = 10; Debug.Log($\"Score: {score}\");",
+    "expectedOutput": "[Unity LOG] Score: 10"
+  }
+]

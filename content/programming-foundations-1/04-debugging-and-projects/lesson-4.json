@@ -1,13 +1,15 @@
 {
   "id": "pf1-4",
-  "title": "Debug, Test and Build",
+  "title": "Debug and Test",
   "introduction": "Errors are normal; a repeatable debugging process turns unexpected behaviour into evidence.",
   "content": "lesson-4.md",
   "learningOutcomes": [
     "Distinguish syntax, runtime and logic errors.",
     "Use small test cases to locate a defect.",
-    "Plan a small project with requirements and acceptance checks."
+    "Choose useful normal, boundary and invalid test cases."
   ],
+  "keyTerms": [{ "term": "Debugging", "definition": "Finding the cause of unexpected behaviour using evidence." }, { "term": "Hypothesis", "definition": "A specific explanation that can be tested." }],
+  "visuals": [{ "id": "debug-cycle", "kind": "video", "src": "assets/debug-cycle.webm", "poster": "assets/debug-cycle.png", "captions": "assets/debug-cycle.vtt", "alt": "Debugging moves from observing a failure to a hypothesis, a small test and comparison.", "caption": "Debugging works best as a repeatable evidence cycle.", "description": "First observe the failure. Form one possible explanation. Test one small change. Compare the result with what you expected, then repeat if needed." }],
   "activities": [
     {
       "id": "pf1-4-a1",
@@ -33,9 +35,9 @@
     {
       "id": "pf1-4-a3",
       "type": "true-false",
-      "question": "A useful project requirement can be checked as pass or fail.",
+      "question": "A useful test has a clear expected result.",
       "correct": true,
-      "explanation": "Testable acceptance checks make it clear whether the project meets its requirements."
+      "explanation": "A clear expected result lets you compare the program's actual behaviour with the intended behaviour."
     }
   ]
 }

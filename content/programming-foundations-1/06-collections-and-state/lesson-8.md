@@ -2,9 +2,9 @@
 
 **Scope** is the region where a name can be used. A variable declared inside a function is normally local to that function. A variable inside a conditional block may have an even narrower scope.
 
-```text
-function finalPrice(price, taxRate)
-    tax = price * taxRate
+```python
+def final_price(price, tax_rate):
+    tax = price * tax_rate
     return price + tax
 ```
 

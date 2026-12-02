@@ -2,12 +2,15 @@
 
 A function packages an operation behind a descriptive name. Its **parameters** describe expected inputs, and its return type describes the output:
 
-```cpp
+```cpp-static
 float CalculateDamage(float BaseDamage, float Multiplier)
 {
     const float FinalDamage = BaseDamage * Multiplier;
     return FinalDamage;
 }
+
+const float Damage = CalculateDamage(20.0f, 1.5f);
+UE_LOG(LogTemp, Log, TEXT("Damage: %f"), Damage);
 ```
 
 Calling `CalculateDamage(20.0f, 1.5f)` supplies two **arguments** and produces `30.0f`. Each argument must be compatible with its parameter type. A function with a `void` return type performs work but returns no value.
@@ -18,7 +21,7 @@ Keep functions focused on one responsibility. `CalculateDamage` is easier to und
 
 Normal value parameters receive copies. Copying small types such as `int32`, `float` and `bool` is appropriate. Larger Unreal types are often passed by reference. Add `const` when the function only needs to read the value:
 
-```cpp
+```cpp-static
 void PrintPlayerName(const FString& PlayerName)
 {
     UE_LOG(LogTemp, Log, TEXT("Player: %s"), *PlayerName);

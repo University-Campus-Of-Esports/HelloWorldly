@@ -1,0 +1,7 @@
+{
+  "id": "web-and-diagnostics", "title": "The Web and Diagnostics", "description": "Connect familiar web activity to network services and diagnostic tools.",
+  "lessons": [
+    { "id": "net-4-1", "title": "DNS, HTTP and HTTPS", "file": "lesson-4-1.json", "version": 1, "estimatedMinutes": 12 },
+    { "id": "net-4-2", "title": "Troubleshooting a Connection", "file": "lesson-4-2.json", "version": 1, "estimatedMinutes": 12 }
+  ]
+}

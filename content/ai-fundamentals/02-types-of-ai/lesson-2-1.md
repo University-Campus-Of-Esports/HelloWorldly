@@ -4,11 +4,11 @@
 
 “Narrow” does not mean weak. A specialised system may outperform people within its particular domain because it can process many possibilities quickly or detect subtle statistical patterns. Its success does not imply human-like understanding outside that domain.
 
-Some modern systems appear less narrow because they can answer questions, summarise text, write code and discuss many subjects. These behaviours can all arise from one broadly trained model. However, varied outputs are not by themselves proof that a system possesses the flexible understanding, dependable reasoning and ability to learn across contexts associated with human intelligence.
+Some modern systems appear less narrow because they can answer questions, summarise text, write code and discuss many subjects. These behaviours can all arise from one broadly trained model. Varied outputs do not prove that a system has flexible understanding or dependable reasoning. They also do not prove it can learn across contexts like a human.
 
 ## The idea of general intelligence
 
-**Artificial General Intelligence (AGI)** is a proposed kind of AI that could understand, learn and apply knowledge across a very wide range of intellectual tasks. It would adapt to unfamiliar problems rather than being useful only within a defined area. There is no single accepted technical test for AGI, and experts disagree about its exact definition and possible arrival.
+**Artificial General Intelligence (AGI)** is a proposed AI that could apply knowledge across a wide range of intellectual tasks. It would adapt to unfamiliar problems rather than work only within a defined area. There is no single accepted technical test for AGI. Experts disagree about its exact definition and whether it will be created.
 
 AGI should therefore be treated as **hypothetical**, not as an established product category. A company may use the phrase differently from a researcher, and confident predictions about future capabilities are uncertain.
 

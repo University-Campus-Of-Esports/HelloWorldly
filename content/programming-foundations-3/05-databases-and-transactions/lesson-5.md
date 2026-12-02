@@ -12,9 +12,9 @@ A query describes the result required. Selection filters rows, projection choose
 
 Applications must use parameterised queries for untrusted values:
 
-```text
-query = "select title from tasks where owner_id = parameter"
-execute query with ownerId as the parameter
+```python
+query = "SELECT title FROM tasks WHERE owner_id = ?"
+rows = connection.execute(query, (owner_id,)).fetchall()
 ```
 
 Do not build SQL by joining user text into a command. Parameterisation preserves the boundary between code and data.

@@ -4,11 +4,13 @@ A **generic** definition uses a type parameter rather than naming one concrete t
 
 A generic function can express an algorithm once:
 
-```text
-function firstOrNone<T>(items: List<T>) returns optional T
-    if items is empty
-        return none
-    return items[0]
+```python
+from typing import TypeVar
+
+T = TypeVar("T")
+
+def first_or_none(items: list[T]) -> T | None:
+    return items[0] if items else None
 ```
 
 The type parameter `T` connects the input element type to the return type. It does not mean “ignore types”.

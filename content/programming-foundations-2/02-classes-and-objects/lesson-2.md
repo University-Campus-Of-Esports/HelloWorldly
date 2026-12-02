@@ -2,15 +2,16 @@
 
 A **class** or similar custom type defines the data and operations associated with a concept. An **object** is one instance of that type. Two bank account objects follow the same definition but hold different balances.
 
-```text
-class Counter
-    private value = 0
+```python
+class Counter:
+    def __init__(self):
+        self._value = 0
 
-    increment()
-        value = value + 1
+    def increment(self):
+        self._value += 1
 
-    currentValue()
-        return value
+    def current_value(self):
+        return self._value
 ```
 
 The object's state is its current data. Its methods describe permitted behaviour.
@@ -27,4 +28,4 @@ Public operations should communicate intent. `markComplete()` is clearer and saf
 
 **Inheritance** describes a specialised type in terms of a more general one. It can be valuable where a genuine substitutable relationship exists, but deep inheritance chains tightly couple behaviour and are difficult to change. Prefer composition when the relationship is “has a” or when responsibilities can vary independently.
 
-An **interface** states which operations a collaborator provides without exposing its implementation. Code that saves a document could depend on a storage interface, allowing a file implementation in the application and a simple in-memory implementation in tests.
+An **interface** states which operations a collaborator provides without exposing its implementation. Document-saving code could depend on a storage interface. The application could use file storage, while tests use a simple in-memory implementation.

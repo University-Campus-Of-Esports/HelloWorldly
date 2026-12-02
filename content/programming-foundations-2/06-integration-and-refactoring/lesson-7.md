@@ -14,4 +14,4 @@ Prefer checking observable results over internal call sequences. Excessive mocki
 
 Tests must be independent and deterministic. Set up their own state, avoid depending on execution order and clean up external resources. Control clocks and random values when results depend on them. Do not solve flaky tests by adding arbitrary delays.
 
-Give a failing test one clear reason. If a large test can fail because of ten unrelated systems, its evidence is weak. Choose the smallest scope that can demonstrate the risk: unit tests for policy, integration tests for boundary contracts and end-to-end tests for a few essential flows.
+Give a failing test one clear reason. If a large test can fail because of ten unrelated systems, its evidence is weak. Choose the smallest scope that demonstrates the risk. Use unit tests for policy and integration tests for boundary contracts. Reserve end-to-end tests for a few essential flows.

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "unity-csharp-intermediate",
+  "title": "Intermediate Unity C#",
+  "icon": "🧩",
+  "description": "Build safer, reusable Unity scripts with composition, time, data and debugging APIs.",
+  "overview": "Move beyond syntax and learn the Unity APIs that make gameplay code easier to tune, test and extend. Every lesson uses small console-friendly examples so you can change a value and see the result.",
+  "categories": ["game development"],
+  "topics": ["c#", "unity", "game development", "scripting", "debugging"],
+  "difficulty": "intermediate",
+  "series": { "id": "unity-csharp", "part": 2, "label": "II" },
+  "estimatedMinutes": 180,
+  "prerequisites": ["unity-csharp-fundamentals", "csharp-introduction"],
+  "tools": ["unity", "c# editor"],
+  "status": "published",
+  "furtherStudy": [
+    { "title": "Unity scripting API", "description": "Search the official API reference for classes and methods.", "url": "https://docs.unity3d.com/ScriptReference/" },
+    { "title": "ScriptableObject manual", "description": "Learn how Unity stores reusable data assets.", "url": "https://docs.unity3d.com/Manual/class-ScriptableObject.html" },
+    { "title": "Unity coroutines", "description": "Read how to spread work across frames.", "url": "https://docs.unity3d.com/Manual/Coroutines.html" }
+  ],
+  "chapters": [
+    { "id": "reusable-components", "manifest": "01-reusable-components/chapter.json" },
+    { "id": "motion-time", "manifest": "02-motion-time/chapter.json" },
+    { "id": "data-events", "manifest": "03-data-debugging/chapter.json" },
+    { "id": "performance-debugging", "manifest": "04-performance-debugging/chapter.json" },
+    { "id": "architecture-practice", "manifest": "05-architecture-practice/chapter.json" }
+  ]
+}

@@ -2,17 +2,19 @@
 
 A **program** is a set of instructions that a computer can execute. Most programs can be described using three ideas: input, processing and output. A temperature converter receives a number as input, applies a formula during processing and displays a converted number as output. Inputs can also come from files, sensors or other programs.
 
-Before choosing a programming language, define the result you need. Ask what information is available, what rules transform it and what should happen when information is missing or invalid.
+Before writing Python, define the result you need. Ask what information is available, what rules transform it and what should happen when information is missing or invalid.
+
+{{visual:input-process-output}}
 
 ## Algorithms and pseudocode
 
-An **algorithm** is a finite sequence of precise steps for solving a problem. **Pseudocode** records those steps without requiring the exact syntax of a programming language:
+An **algorithm** is a finite sequence of precise steps for solving a problem. Here is the algorithm as runnable Python with sample values. In a full interactive program, `input()` could provide these values, while `float()` and `int()` convert text to numbers:
 
-```text
-read price
-read quantity
-total = price multiplied by quantity
-display total
+```python
+price = 4.0  # Change this value to test another price.
+quantity = 3  # Change this value to test another quantity.
+total = price * quantity
+print(total)
 ```
 
 Each instruction has one clear purpose. A computer cannot infer what “make the total sensible” means, so vague requirements must become explicit rules.

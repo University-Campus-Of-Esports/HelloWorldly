@@ -8,6 +8,8 @@
     "Choose basic number, text and Boolean types.",
     "Trace assignment and arithmetic expressions."
   ],
+  "keyTerms": [{ "term": "Variable", "definition": "A meaningful name linked to a value that may change." }, { "term": "Expression", "definition": "Values and operators combined to produce a result." }],
+  "visuals": [{ "id": "variable-state", "kind": "image", "src": "assets/variable-state.png", "alt": "The variable score changes from 10 to 15 after an assignment.", "caption": "Assignment gives a variable a new current value.", "description": "The name score first refers to the value 10. The assignment score equals 15 replaces that value. The name then refers to 15." }],
   "activities": [
     {
       "id": "pf1-2-a1",

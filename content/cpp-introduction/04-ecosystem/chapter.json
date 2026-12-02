@@ -1,0 +1,1 @@
+{"id":"cpp-ecosystem","title":"C++ in the Real World","description":"Connect standard C++ to engines, tools and native software.","lessons":[{"id":"cpp-intro-4-1","title":"Memory and RAII","file":"lesson-4-1.json","version":1,"estimatedMinutes":12},{"id":"cpp-intro-4-2","title":"C++ Technologies and Frameworks","file":"lesson-4-2.json","version":1,"estimatedMinutes":12}]}

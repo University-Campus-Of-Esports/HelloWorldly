@@ -10,11 +10,12 @@ Positions require care. Many languages number the first element as zero. Code mu
 
 A **data model** describes the information in a problem and the relationships or rules that make it valid. A task might have a title, completion state and due date:
 
-```text
-Task
-    title: text, required
-    isComplete: Boolean
-    dueDate: optional date
+```python
+task = {
+    "title": "Submit lab report",
+    "is_complete": False,
+    "due_date": None,
+}
 ```
 
 Good models reflect the domain. A completion state is better represented by a Boolean than by arbitrary text such as “yes”, “done” or “finished”. An optional due date should explicitly permit no date rather than rely on an unexplained placeholder.

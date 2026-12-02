@@ -11,6 +11,8 @@ const activityTypes = new Set(["multiple-choice", "true-false", "fill-blank", "o
 const difficulties = new Set(["beginner", "intermediate", "advanced"]);
 const statuses = new Set(["draft", "published", "coming-soon", "archived"]);
 let lessonCount = 0;
+let visualCount = 0;
+let courseIds = new Set();
 
 function fail(file, message) {
   errors.push(`${path.relative(root, file)}: ${message}`);
@@ -92,7 +94,55 @@ function validateLesson(entry, chapterFile) {
   if (!Array.isArray(lesson.learningOutcomes) || !lesson.learningOutcomes.length) fail(lessonFile, "lesson needs learningOutcomes");
   if (!Array.isArray(lesson.activities) || lesson.activities.length < 2) fail(lessonFile, "lesson needs at least two activities");
   else lesson.activities.forEach(activity => validateActivity(activity, lessonFile));
-  resolveFile(lessonFile, lesson.content, "Markdown content");
+  const markdownFile = resolveFile(lessonFile, lesson.content, "Markdown content");
+  const markdown = markdownFile ? fs.readFileSync(markdownFile, "utf8") : "";
+  if (markdownFile) {
+    const executableFences = /```(python|csharp|cpp|c#|c\+\+)\s*\n([\s\S]*?)```/gi;
+    let fence;
+    while ((fence = executableFences.exec(markdown))) {
+      const language = fence[1].toLowerCase();
+      const source = fence[2];
+      const blocked = language === "python"
+        ? /\b(?:input|raw_input)\s*\(/.test(source)
+        : language === "csharp" || language === "c#"
+          ? /\bConsole\.ReadLine\s*\(/.test(source)
+          : /\b(?:std::cin|scanf)\s*[(<]/.test(source);
+      if (blocked) fail(lessonFile, `${language} example requires interactive stdin; use editable starter values instead`);
+    }
+  }
+  if (lesson.keyTerms !== undefined) {
+    if (!Array.isArray(lesson.keyTerms)) fail(lessonFile, "keyTerms must be an array");
+    else lesson.keyTerms.forEach((item, index) => {
+      requiredString(item.term, lessonFile, `keyTerms[${index}] term`);
+      requiredString(item.definition, lessonFile, `keyTerms[${index}] definition`);
+    });
+  }
+  const visualIds = new Set();
+  if (lesson.visuals !== undefined && !Array.isArray(lesson.visuals)) fail(lessonFile, "visuals must be an array");
+  else (lesson.visuals || []).forEach((visual, index) => {
+    visualCount += 1;
+    requiredString(visual.id, lessonFile, `visuals[${index}] id`);
+    if (visualIds.has(visual.id)) fail(lessonFile, `duplicate visual id "${visual.id}"`);
+    visualIds.add(visual.id);
+    if (!new Set(["image", "video"]).has(visual.kind)) fail(lessonFile, `visual ${visual.id} kind must be image or video`);
+    ["src", "alt", "caption", "description"].forEach(field => requiredString(visual[field], lessonFile, `visual ${visual.id} ${field}`));
+    const source = resolveFile(lessonFile, visual.src, `visual ${visual.id} source`);
+    if (source && visual.kind === "image" && path.extname(source).toLowerCase() !== ".png") fail(lessonFile, `visual ${visual.id} image must be a PNG`);
+    if (source && visual.kind === "video" && path.extname(source).toLowerCase() !== ".webm") fail(lessonFile, `visual ${visual.id} video must be WebM`);
+    if (source && visual.kind === "image" && fs.statSync(source).size > 250 * 1024) fail(lessonFile, `visual ${visual.id} PNG exceeds 250 KB`);
+    if (source && visual.kind === "video" && fs.statSync(source).size > 1.5 * 1024 * 1024) fail(lessonFile, `visual ${visual.id} WebM exceeds 1.5 MB`);
+    if (visual.kind === "video") {
+      const poster = resolveFile(lessonFile, visual.poster, `visual ${visual.id} poster`);
+      const captions = resolveFile(lessonFile, visual.captions, `visual ${visual.id} captions`);
+      if (poster && path.extname(poster).toLowerCase() !== ".png") fail(lessonFile, `visual ${visual.id} poster must be a PNG`);
+      if (captions && path.extname(captions).toLowerCase() !== ".vtt") fail(lessonFile, `visual ${visual.id} captions must be WebVTT`);
+    }
+    const token = `{{visual:${visual.id}}}`;
+    const occurrences = markdown.split(token).length - 1;
+    if (occurrences !== 1) fail(lessonFile, `visual ${visual.id} token must appear exactly once in Markdown`);
+  });
+  const tokens = [...markdown.matchAll(/\{\{visual:([a-z0-9-]+)\}\}/g)].map(match => match[1]);
+  tokens.forEach(id => { if (!visualIds.has(id)) fail(lessonFile, `Markdown refers to unknown visual "${id}"`); });
 }
 
 function validateChapter(entry, courseFile) {
@@ -117,6 +167,7 @@ function validateCourse(entry, indexFile) {
   if (course.id !== entry.id) fail(courseFile, `course id does not match index entry "${entry.id}"`);
   uniqueId(course.id, courseFile, "course");
   ["title", "description", "overview"].forEach(field => requiredString(course[field], courseFile, `course ${field}`));
+  requiredString(course.icon, courseFile, "course icon");
   stringArray(course.categories, courseFile, "categories", true);
   stringArray(course.topics, courseFile, "topics", true);
   [...(course.categories || []), ...(course.topics || [])].forEach(value => {
@@ -146,7 +197,18 @@ function validateCourse(entry, indexFile) {
 
 const indexFile = path.join(contentRoot, "courses.json");
 const index = readJSON(indexFile);
-if (index && Array.isArray(index.courses)) index.courses.forEach(course => validateCourse(course, indexFile));
+if (index && Array.isArray(index.courses)) {
+  courseIds = new Set(index.courses.map(course => course.id));
+  index.courses.forEach(course => validateCourse(course, indexFile));
+  index.courses.forEach(entry => {
+    const file = resolveFile(indexFile, entry.manifest, `course ${entry.id} manifest`);
+    const course = file && readJSON(file);
+    (course && course.prerequisites || []).forEach(id => {
+      if (!courseIds.has(id)) fail(file, `prerequisite "${id}" is not a course id in courses.json`);
+      if (id === course.id) fail(file, "a course cannot be its own prerequisite");
+    });
+  });
+}
 else fail(indexFile, "courses must be an array");
 
 if (errors.length) {
@@ -155,5 +217,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   const courseCount = index.courses.length;
-  console.log(`Content validation passed: ${courseCount} courses and ${lessonCount} lessons.`);
+  console.log(`Content validation passed: ${courseCount} courses, ${lessonCount} lessons and ${visualCount} visuals.`);
 }

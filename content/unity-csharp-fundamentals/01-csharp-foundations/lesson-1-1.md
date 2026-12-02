@@ -1,8 +1,10 @@
-## C# in a Unity project
+## C# in Unity
+
+The lesson editor's **Simulated engine mode** understands the Unity syntax shown here and sends `Debug.Log` messages to its console. It does not create a GameObject or run a real scene, so use it to practise values, methods and logging rather than scene behaviour.
 
 Unity gameplay scripts use C# together with types and services from the `UnityEngine` namespace. A common script derives from `MonoBehaviour`, allowing Unity to attach an instance of that class to a GameObject as a component.
 
-```csharp
+```csharp-static
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
@@ -32,6 +34,6 @@ Vector3 spawnPosition = Vector3.zero;
 
 The `f` suffix makes `5f` a `float` literal. Without it, a decimal literal is a `double` by default.
 
-C# code commonly uses **PascalCase** for classes and methods and **camelCase** for local variables and parameters. Field conventions vary between teams, so follow the project's established style consistently. Names such as `damageAmount` and `remainingLives` communicate intent more clearly than unexplained abbreviations.
+C# code commonly uses **PascalCase** for classes and methods and **camelCase** for local variables and parameters. Field conventions vary between teams, so follow the agreed style consistently. Names such as `damageAmount` and `remainingLives` communicate intent more clearly than unexplained abbreviations.
 
 > Unity supplies the engine-facing API, while C# supplies language rules such as types, methods, braces and semicolons.

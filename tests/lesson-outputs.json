@@ -1,0 +1,176 @@
+[
+  {
+    "file": "content/cpp-fundamentals/01-cpp-foundations/lesson-1-1.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal LOG] Total score: 150"
+  },
+  {
+    "file": "content/cpp-fundamentals/01-cpp-foundations/lesson-1-1.md",
+    "block": 2,
+    "language": "cpp",
+    "expectedOutput": "[Unreal LOG] Health: 3"
+  },
+  {
+    "file": "content/cpp-fundamentals/01-cpp-foundations/lesson-1-2.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal LOG] Health: 100, stamina: 75"
+  },
+  {
+    "file": "content/cpp-fundamentals/03-unreal-types-and-containers/lesson-3-1.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal LOG] Player: Ari"
+  },
+  {
+    "file": "content/cpp-fundamentals/03-unreal-types-and-containers/lesson-3-1.md",
+    "block": 2,
+    "language": "cpp",
+    "expectedOutput": "[Unreal LOG] Score: 250"
+  },
+  {
+    "file": "content/cpp-fundamentals/03-unreal-types-and-containers/lesson-3-2.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal LOG] Inventory items: 2"
+  },
+  {
+    "file": "content/cpp-fundamentals/03-unreal-types-and-containers/lesson-3-2.md",
+    "block": 2,
+    "language": "cpp",
+    "expectedOutput": "[Unreal LOG] Item: Health Potion\n[Unreal LOG] Item: Key"
+  },
+  {
+    "file": "content/cpp-introduction/01-language-shape/lesson-1-1.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "Total: 7\n"
+  },
+  {
+    "file": "content/cpp-introduction/01-language-shape/lesson-1-2.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "Name length: 7\n"
+  },
+  {
+    "file": "content/cpp-introduction/02-types-control/lesson-2-1.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "Score: 10\n"
+  },
+  {
+    "file": "content/cpp-introduction/02-types-control/lesson-2-2.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "Result: Pass\n"
+  },
+  {
+    "file": "content/cpp-introduction/03-std-library/lesson-3-1.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "Names: 2\n"
+  },
+  {
+    "file": "content/cpp-introduction/03-std-library/lesson-3-2.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "Smallest score: 2\n"
+  },
+  {
+    "file": "content/cpp-introduction/04-ecosystem/lesson-4-2.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal DISPLAY] C++ technology: Unreal Engine"
+  },
+  {
+    "file": "content/cpp-introduction/05-practice/lesson-5-1.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "Invalid health: -1\n"
+  },
+  {
+    "file": "content/cpp-introduction/05-practice/lesson-5-2.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal DISPLAY] C++ value ready for an Actor: 3"
+  },
+  {
+    "file": "content/csharp-introduction/01-language-shape/lesson-1-1.md",
+    "block": 1,
+    "language": "csharp",
+    "expectedOutput": "Total: 7"
+  },
+  {
+    "file": "content/csharp-introduction/01-language-shape/lesson-1-2.md",
+    "block": 1,
+    "language": "csharp",
+    "expectedOutput": "Namespace: System"
+  },
+  {
+    "file": "content/csharp-introduction/02-types-control/lesson-2-1.md",
+    "block": 1,
+    "language": "csharp",
+    "expectedOutput": "Converted value: 3.5"
+  },
+  {
+    "file": "content/csharp-introduction/02-types-control/lesson-2-2.md",
+    "block": 1,
+    "language": "csharp",
+    "expectedOutput": "Pass"
+  },
+  {
+    "file": "content/csharp-introduction/04-dotnet-ecosystem/lesson-4-2.md",
+    "block": 1,
+    "language": "csharp",
+    "expectedOutput": "C# technology: ASP.NET Core"
+  },
+  {
+    "file": "content/csharp-introduction/05-practice/lesson-5-2.md",
+    "block": 1,
+    "language": "csharp",
+    "expectedOutput": "C# value ready for a Unity component: 3"
+  },
+  {
+    "file": "content/unity-csharp-intermediate/01-reusable-components/lesson-1-1.md",
+    "block": 1,
+    "language": "csharp",
+    "expectedOutput": "[Unity LOG] Configured speed: 3.5"
+  },
+  {
+    "file": "content/unity-csharp-intermediate/04-performance-debugging/lesson-4-1.md",
+    "block": 1,
+    "language": "csharp",
+    "expectedOutput": "[Unity LOG] Checked 24 enemies in 0.42 ms"
+  },
+  {
+    "file": "content/unreal-cpp-intermediate/03-runtime-systems/lesson-3-1.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal DISPLAY] Tick step: 3.84 cm"
+  },
+  {
+    "file": "content/unreal-cpp-intermediate/03-runtime-systems/lesson-3-2.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal DISPLAY] Wave 3 scheduled in 2 seconds"
+  },
+  {
+    "file": "content/unreal-cpp-intermediate/04-debugging-tools/lesson-4-1.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal DISPLAY] Player health: 72\n[Unreal WARNING] Low health threshold reached: 72"
+  },
+  {
+    "file": "content/unreal-cpp-intermediate/05-architecture-practice/lesson-5-1.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal DISPLAY] InventorySubsystem available: yes"
+  },
+  {
+    "file": "content/unreal-cpp-intermediate/05-architecture-practice/lesson-5-2.md",
+    "block": 1,
+    "language": "cpp",
+    "expectedOutput": "[Unreal DISPLAY] Saving Student at level 4"
+  }
+]

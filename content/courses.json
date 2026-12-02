@@ -22,8 +22,28 @@
       "manifest": "cpp-fundamentals/course.json"
     },
     {
+      "id": "cpp-introduction",
+      "manifest": "cpp-introduction/course.json"
+    },
+    {
+      "id": "csharp-introduction",
+      "manifest": "csharp-introduction/course.json"
+    },
+    {
       "id": "unity-csharp-fundamentals",
       "manifest": "unity-csharp-fundamentals/course.json"
+    },
+    {
+      "id": "unity-csharp-intermediate",
+      "manifest": "unity-csharp-intermediate/course.json"
+    },
+    {
+      "id": "unreal-cpp-intermediate",
+      "manifest": "unreal-cpp-intermediate/course.json"
+    },
+    {
+      "id": "networking-introduction",
+      "manifest": "networking-introduction/course.json"
     }
   ]
 }

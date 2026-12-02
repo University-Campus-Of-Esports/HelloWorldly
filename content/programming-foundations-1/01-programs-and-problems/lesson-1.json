@@ -8,6 +8,8 @@
     "Describe an algorithm in plain language or pseudocode.",
     "Break a broad problem into smaller testable tasks."
   ],
+  "keyTerms": [{ "term": "Algorithm", "definition": "A finite sequence of clear steps for solving a problem." }, { "term": "Decomposition", "definition": "Breaking a large problem into smaller tasks." }],
+  "visuals": [{ "id": "input-process-output", "kind": "video", "src": "assets/input-process-output.webm", "poster": "assets/input-process-output.png", "captions": "assets/input-process-output.vtt", "alt": "Input enters a process, which produces output.", "caption": "A useful first model: input is transformed into output.", "description": "A player command is the input. The program applies the game rules during processing. The updated score is the output." }],
   "activities": [
     {
       "id": "pf1-1-a1",

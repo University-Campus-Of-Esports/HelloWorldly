@@ -6,21 +6,14 @@ A **profiler** or focused instrumentation identifies where resources are actuall
 
 Performance work often exchanges one resource for another. A cache may reduce calculation time while increasing memory use and introducing invalidation rules. Document that trade-off.
 
-## Capstone scope
+## Read a performance claim
 
-A suitable capstone might be a searchable catalogue, collaborative quiz service, small game system or data-processing tool. Define:
+Consider the claim “search is fast”. It cannot be checked until the context is clear. A stronger statement is: “For 100,000 catalogue entries on the stated test computer, 95% of searches finish within 200 milliseconds.”
 
-- Functional requirements describing what users can do
-- Quality requirements with measurable thresholds
-- A data model and ownership rules
-- External boundaries and expected failures
-- Security and privacy constraints
-- A test and delivery plan
-
-Build a thin end-to-end version first. Track work in small issues and commits. Use automated tests for core policy and focused integration tests for boundaries. Review dependencies and keep secrets out of the repository.
+A useful quality requirement names the measure, threshold, workload and environment. A functional requirement describes behaviour, such as returning entries that match a title. Both matter, but they answer different questions.
 
 ## Evidence and reflection
 
-Deliver source code, setup instructions, a short architecture description and evidence that acceptance checks pass. Include a reproducible performance measurement where performance matters.
+Compare the baseline and changed measurements under the same conditions. Confirm that correctness checks still pass. Report any cost, such as higher memory use or more complicated invalidation rules.
 
-Conclude with an honest evaluation. Explain important decisions, alternatives, limitations and the next improvement you would make. A capstone is not evidence that a system is perfect; it is evidence that you can define a problem, make reasoned trade-offs, verify behaviour and communicate the result.
+An honest conclusion states what the evidence supports and what it does not. One benchmark cannot prove every workload will improve.

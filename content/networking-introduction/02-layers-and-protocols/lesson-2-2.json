@@ -1,0 +1,8 @@
+{
+  "id": "net-2-2", "title": "TCP, UDP and Ports", "introduction": "Transport protocols deliver application data to the correct program on a host.", "content": "lesson-2-2.md",
+  "learningOutcomes": ["Compare TCP and UDP.", "Explain how port numbers identify services."],
+  "activities": [
+    { "id": "net-2-2-a1", "type": "multiple-choice", "question": "Which transport protocol provides ordered, reliable byte delivery?", "options": ["TCP", "UDP", "ARP", "Ethernet"], "correctIndex": 0, "explanation": "TCP detects loss, retransmits data and presents bytes in order." },
+    { "id": "net-2-2-a2", "type": "true-false", "question": "A port number helps direct traffic to the correct application on a host.", "correct": true, "explanation": "Transport-layer ports distinguish services and application conversations on one IP address." }
+  ]
+}

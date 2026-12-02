@@ -1,12 +1,12 @@
 {
   "id": "pf3-10",
-  "title": "Advanced Foundations Capstone",
-  "introduction": "The final capstone demonstrates end-to-end engineering judgement under explicit correctness and operational constraints.",
+  "title": "Systems Reasoning Review",
+  "introduction": "Review how boundaries, security, resilience and observability affect a small networked service.",
   "content": "lesson-10.md",
   "learningOutcomes": ["Design a service with data and external boundaries.", "Plan security, resilience and observability.", "Present measurable evidence and trade-offs."],
   "activities": [
-    { "id": "pf3-10-a1", "type": "multiple-choice", "question": "Which capstone evidence is strongest?", "options": ["Reproducible tests and measurements tied to requirements", "A claim that it seems fast", "An undocumented screenshot", "The number of files"], "correctIndex": 0, "explanation": "Reproducible evidence connects implementation results to explicit requirements." },
-    { "id": "pf3-10-a2", "type": "true-false", "question": "Operational and security constraints belong in the initial capstone scope.", "correct": true, "explanation": "They affect architecture and cannot be reliably bolted on after every design decision." },
-    { "id": "pf3-10-a3", "type": "ordering", "question": "Order the capstone lifecycle.", "items": [{ "id": "pf310-operate", "text": "Deploy, observe and evaluate" }, { "id": "pf310-design", "text": "Define risks, requirements and architecture" }, { "id": "pf310-build", "text": "Build verified vertical slices" }, { "id": "pf310-evidence", "text": "Collect security, correctness and performance evidence" }], "correctOrder": ["pf310-design", "pf310-build", "pf310-evidence", "pf310-operate"], "explanation": "Design the constraints, build incrementally, gather evidence and then operate and evaluate." }
+    { "id": "pf3-10-a1", "type": "multiple-choice", "question": "Which evidence best supports a reliability claim?", "options": ["Reproducible tests and measurements tied to a stated condition", "A claim that it seems reliable", "An undocumented screenshot", "The number of files"], "correctIndex": 0, "explanation": "Reproducible evidence connects observed results to explicit conditions." },
+    { "id": "pf3-10-a2", "type": "true-false", "question": "Security and operational constraints can affect architecture choices.", "correct": true, "explanation": "Trust boundaries, permissions, recovery and observability influence data flow and component responsibilities." },
+    { "id": "pf3-10-a3", "type": "ordering", "question": "Order a safe request flow.", "items": [{ "id": "pf310-observe", "text": "Record the outcome without exposing secrets" }, { "id": "pf310-validate", "text": "Validate the untrusted request" }, { "id": "pf310-authorise", "text": "Check the caller's permission" }, { "id": "pf310-change", "text": "Perform the permitted state change" }], "correctOrder": ["pf310-validate", "pf310-authorise", "pf310-change", "pf310-observe"], "explanation": "Validate input, authorise the action, change state and record a safe operational signal." }
   ]
 }

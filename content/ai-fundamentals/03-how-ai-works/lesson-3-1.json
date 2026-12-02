@@ -8,6 +8,7 @@
     "Distinguish training from inference.",
     "Describe a basic supervised-learning task."
   ],
+  "visuals": [{ "id": "spam-classifier", "kind": "video", "src": "assets/spam-classifier.webm", "poster": "assets/spam-classifier.png", "captions": "assets/spam-classifier.vtt", "alt": "Labelled emails are used to train and evaluate a model before it classifies a new email.", "caption": "A spam filter is a real-world supervised-learning workflow.", "description": "People first label example emails. A model learns patterns from those examples. Separate unseen emails test the model. The checked model can then classify a newly arrived email." }],
   "activities": [
     {
       "id": "ai-3-1-a1",

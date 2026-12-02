@@ -1,23 +1,30 @@
-## Choose a finishable problem
+## Follow the data
 
-Build a command-line expense summary, flash-card quiz, text adventure or habit tracker. Limit the first version to one clear user journey. Write acceptance criteria before implementation:
+Read a short Python example from top to bottom. Identify where data enters, where it changes and what the program displays:
 
-- The user can enter and validate required data.
-- The program stores several related values in a list.
-- At least one function calculates a result.
-- Normal, boundary and invalid examples behave predictably.
-- Instructions explain how to run the program.
+```python
+scores = [7, 10, 8]
+total = 0
 
-Sketch the input-processing-output flow and divide it into functions. Give state a clear owner and avoid unrelated global variables.
+for score in scores:
+    total += score
 
-## Build vertically
+average = total / len(scores)
+print(f"Average: {average}")
+```
 
-Create a thin end-to-end version first. A habit tracker might accept one habit and display it before supporting multiple items, completion counts and menus. Run the program after each small change and commit known-working increments.
+The list is the input state. The loop updates an accumulator. The calculation produces a new value, and `print()` presents it. Naming each role makes unfamiliar code easier to trace.
 
-Separate input and output from core calculations. A function that calculates a percentage should accept numbers and return a number; another part can parse text and format the display. This makes calculation tests straightforward.
+## Choose the right tool
 
-## Demonstrate the foundations
+Use a decision when one condition selects a path. Use a loop when an operation repeats. Use a function when an operation needs a clear name or will be reused.
 
-Prepare a short test table with inputs, expected results and actual results. Include empty input, minimum and maximum allowed values, and an invalid type. Fix defects using a reproducible case rather than guessing.
+Keep input conversion and validation close to the input boundary. After validation, the rest of the code can work with a known type and permitted value.
 
-Finally review the code against the learning outcomes. Can another reader follow the names and control flow? Are repeated operations in functions? Are loops guaranteed to finish? Does validation protect every boundary? Document limitations honestly and name one sensible next improvement. A finished, explained project is the strongest evidence that the basics have become usable skills.
+## Explain unexpected behaviour
+
+When a result is wrong, write down the input, expected result and actual result. Inspect the earliest value that differs from your expectation. Form one explanation and test one focused change.
+
+Normal, boundary and invalid examples reveal different mistakes. A clear debugging record is more useful than changing several lines and hoping the problem disappears.
+
+This review brings the foundations together inside the lesson. No separate programming assignment is required.

@@ -2,18 +2,19 @@
 
 An `if` statement runs a block only when its condition is true. Add `else if` for another condition and `else` as a final fallback:
 
-```cpp
+```cpp-static
+int32 Health = 18;
 if (Health <= 0)
 {
-    HandleDefeat();
+    UE_LOG(LogTemp, Log, TEXT("Defeat"));
 }
 else if (Health < 25)
 {
-    ShowLowHealthWarning();
+    UE_LOG(LogTemp, Warning, TEXT("Low health"));
 }
 else
 {
-    ContinuePlaying();
+    UE_LOG(LogTemp, Log, TEXT("Continue playing"));
 }
 ```
 
@@ -23,10 +24,11 @@ Conditions are tested from top to bottom, and only the first matching branch run
 
 A `for` loop is useful when the repeat count is known. Its header initialises a counter, tests whether to continue and updates the counter:
 
-```cpp
+```cpp-static
+int32 RemainingBots = 3;
 for (int32 Index = 0; Index < 3; ++Index)
 {
-    SpawnPickup();
+    UE_LOG(LogTemp, Log, TEXT("Pickup index: %d"), Index);
 }
 ```
 
@@ -34,10 +36,11 @@ This loop runs for `Index` values 0, 1 and 2. Starting at zero is common because
 
 A `while` loop repeats as long as a condition remains true:
 
-```cpp
+```cpp-static
+int32 RemainingBots = 2;
 while (RemainingBots > 0)
 {
-    SpawnBot();
+    UE_LOG(LogTemp, Log, TEXT("Bots remaining: %d"), RemainingBots);
     --RemainingBots;
 }
 ```

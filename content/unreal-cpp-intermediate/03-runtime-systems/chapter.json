@@ -1,0 +1,1 @@
+{"id":"runtime-systems","title":"Runtime Systems","description":"Choose between Tick, timers and events for responsive systems.","lessons":[{"id":"unreal-int-3-1","title":"Tick and Frame Time","file":"lesson-3-1.json","version":1,"estimatedMinutes":12},{"id":"unreal-int-3-2","title":"Timers and Delegates","file":"lesson-3-2.json","version":1,"estimatedMinutes":12}]}

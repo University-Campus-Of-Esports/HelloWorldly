@@ -6,18 +6,21 @@ Debugging should be systematic. Reproduce the problem with the smallest reliable
 
 Boundary cases are especially valuable: zero items, one item, the largest allowed value, empty text and invalid input. Keep successful cases too, because a fix must not break behaviour that already works.
 
-## A first project
+{{visual:debug-cycle}}
 
-A number-guessing game, unit converter or short quiz is enough to combine the foundations. Write a small specification before coding:
+## Choose revealing examples
 
-- What inputs will the program accept?
-- What output should it produce?
-- Which invalid inputs need handling?
-- Which functions divide the work?
-- How will you decide that it is complete?
+Consider a Python function that converts Celsius to Fahrenheit. A useful check identifies the input and expected output:
 
-For a quiz, acceptance checks might say that the program shows every question, awards one point per correct answer and displays the final score. Convert each check into at least one test.
+```python
+def to_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
 
-Build one thin working path first. For example, display one question, receive one answer and show a result. Then add repetition, scoring and validation. Save working versions regularly. This incremental approach limits the area you must investigate when new behaviour fails.
+assert to_fahrenheit(0) == 32
+```
 
-> Completing a small, tested program teaches more than starting a large unfinished one.
+One normal example is not enough. Check a negative value, zero and a decimal value. If input comes from a user, also consider empty text or text that is not a number.
+
+Keep each test focused on one behaviour. When a test fails, its input and expected result help explain what changed. This makes the test useful evidence rather than a vague warning.
+
+> Small, precise examples make defects easier to understand.

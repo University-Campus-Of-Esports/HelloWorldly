@@ -1,0 +1,7 @@
+{
+  "id": "network-basics", "title": "Network Basics", "description": "Understand why networks exist and recognise their main components.",
+  "lessons": [
+    { "id": "net-1-1", "title": "What Is a Network?", "file": "lesson-1-1.json", "version": 1, "estimatedMinutes": 10 },
+    { "id": "net-1-2", "title": "Devices and Network Scope", "file": "lesson-1-2.json", "version": 1, "estimatedMinutes": 10 }
+  ]
+}

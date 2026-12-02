@@ -25,7 +25,7 @@ inventory.Add("Key");
 
 A `foreach` loop reads every element without managing an index:
 
-```csharp
+```csharp-static
 foreach (string itemName in inventory)
 {
     Debug.Log(itemName);

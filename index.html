@@ -5,21 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="HelloWordly: short, interactive lessons for technical subjects.">
   <title>HelloWordly</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#/" aria-label="HelloWordly home">Hello<span>Wordly</span></a>
-    <button id="reset-progress" class="button button-quiet" type="button">Reset progress</button>
+    <div class="header-actions">
+      <button id="reading-settings" class="button button-quiet" type="button" aria-haspopup="dialog">Reading settings</button>
+      <button id="reset-progress" class="button button-quiet" type="button">Reset progress</button>
+    </div>
   </header>
-  <main id="app" tabindex="-1" aria-live="polite">
+  <main id="app" tabindex="-1">
     <p class="status">Loading HelloWordly…</p>
   </main>
-  <footer>Learn in small steps. Progress is stored on this device.</footer>
-  <script src="js/content.js" defer></script>
-  <script src="js/progress.js" defer></script>
-  <script src="js/activities.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="settings-panel">
+      <div class="settings-heading">
+        <h2 id="settings-title">Reading settings</h2>
+        <button class="button button-quiet" value="close" aria-label="Close reading settings">Close</button>
+      </div>
+      <p>Adjust the page to make it more comfortable to read. These choices are saved on this device.</p>
+      <label>Text size<select id="setting-text-size"><option value="100">Standard</option><option value="115">Large</option><option value="130">Extra large</option></select></label>
+      <label>Line spacing<select id="setting-spacing"><option value="standard">Standard</option><option value="relaxed">Relaxed</option></select></label>
+      <label>Reading width<select id="setting-width"><option value="55">Narrow</option><option value="65">Standard</option><option value="75">Wide</option></select></label>
+      <label>Colour theme<select id="setting-theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></label>
+      <label>Motion<select id="setting-motion"><option value="system">Use device setting</option><option value="reduced">Reduce motion</option></select></label>
+      <button id="reset-settings" class="button button-secondary" type="button">Restore reading defaults</button>
+    </form>
+  </dialog>
+  <footer>Learn in small steps. Progress is stored on this device. <a href="https://github.com/University-Campus-Of-Esports/HelloWorldly" target="_blank" rel="noopener noreferrer">View HelloWordly on GitHub</a>.</footer>
+  <script src="js/content.js?v=11" defer></script>
+  <script src="js/progress.js?v=11" defer></script>
+  <script src="js/activities.js?v=11" defer></script>
+  <script src="js/settings.js?v=11" defer></script>
+  <script src="js/code-runner.js?v=11" defer></script>
+  <script src="js/app.js?v=11" defer></script>
 </body>
 </html>

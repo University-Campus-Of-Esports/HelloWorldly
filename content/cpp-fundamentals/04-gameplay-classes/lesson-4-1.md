@@ -1,10 +1,14 @@
 ## From classes to objects
 
+{{visual:damage-event}}
+
 A **class** defines a type's data and behaviour. An **object** is an instance of that class. Unreal gameplay classes often derive from engine types. An `AActor` can exist in a world, while a `UActorComponent` adds reusable behaviour to an Actor.
 
 Unreal's reflection macros let build tools generate code that connects selected C++ types to systems such as the editor, serialisation and Blueprints:
 
 ```cpp
+#include "Collectable.generated.h"
+
 UCLASS()
 class ACollectable : public AActor
 {
@@ -30,10 +34,11 @@ An Actor constructor establishes default values and creates default subobjects. 
 
 `BeginPlay` runs when play begins for an Actor instance. Use it for startup work that needs the world or other runtime objects. `Tick` can run every frame when ticking is enabled:
 
-```cpp
+```cpp-static
 void ACollectable::BeginPlay()
 {
     Super::BeginPlay();
+    UE_LOG(LogTemp, Log, TEXT("Collectable ready"));
 }
 ```
 

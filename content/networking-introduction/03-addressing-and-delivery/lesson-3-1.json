@@ -1,0 +1,8 @@
+{
+  "id": "net-3-1", "title": "MAC and IP Addresses", "introduction": "Local delivery and routed delivery use different kinds of network address.", "content": "lesson-3-1.md",
+  "learningOutcomes": ["Distinguish MAC and IP addresses.", "Describe local frame delivery."],
+  "activities": [
+    { "id": "net-3-1-a1", "type": "multiple-choice", "question": "Which address is used by Ethernet for delivery on a local link?", "options": ["MAC address", "Domain name", "URL", "Port number"], "correctIndex": 0, "explanation": "Ethernet frames carry source and destination MAC addresses for local-link delivery." },
+    { "id": "net-3-1-a2", "type": "true-false", "question": "IP addresses support delivery across multiple interconnected networks.", "correct": true, "explanation": "Routers use IP addressing to forward packets between networks." }
+  ]
+}

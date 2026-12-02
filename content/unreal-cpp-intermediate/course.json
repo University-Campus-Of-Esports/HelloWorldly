@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "unreal-cpp-intermediate",
+  "title": "Intermediate Unreal C++",
+  "icon": "🏗️",
+  "description": "Design maintainable Unreal gameplay code with components, reflection, containers, math and runtime systems.",
+  "overview": "Practise the Unreal C++ APIs you meet after the basics: ownership, reflection, delegates, containers, frame timing and diagnostics. Examples are simulated in the browser but keep authentic Unreal syntax and useful UE_LOG output.",
+  "categories": ["game development"],
+  "topics": ["c++", "unreal engine", "game development", "reflection", "debugging"],
+  "difficulty": "intermediate",
+  "series": { "id": "unreal-cpp", "part": 2, "label": "II" },
+  "estimatedMinutes": 180,
+  "prerequisites": ["cpp-fundamentals", "cpp-introduction"],
+  "tools": ["unreal engine", "c++ editor"],
+  "status": "published",
+  "furtherStudy": [
+    { "title": "Components in Unreal Engine", "description": "Understand reusable Actor and scene components.", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/components-in-unreal-engine" },
+    { "title": "Programming with C++", "description": "Use Epic's guide to Unreal C++ conventions and reflection.", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine" },
+    { "title": "Timers in Unreal Engine", "description": "Learn when timers are a better fit than Tick.", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/timers-in-unreal-engine" }
+  ],
+  "chapters": [
+    { "id": "gameplay-objects", "manifest": "01-gameplay-objects/chapter.json" },
+    { "id": "data-motion", "manifest": "02-data-motion/chapter.json" },
+    { "id": "runtime-systems", "manifest": "03-runtime-systems/chapter.json" },
+    { "id": "debugging-tools", "manifest": "04-debugging-tools/chapter.json" },
+    { "id": "unreal-architecture-practice", "manifest": "05-architecture-practice/chapter.json" }
+  ]
+}

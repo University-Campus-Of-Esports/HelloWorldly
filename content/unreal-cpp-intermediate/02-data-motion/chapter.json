@@ -1,0 +1,1 @@
+{"id":"data-motion","title":"Data and Motion","description":"Use Unreal containers and math types for gameplay data.","lessons":[{"id":"unreal-int-2-1","title":"FVector and FMath","file":"lesson-2-1.json","version":1,"estimatedMinutes":12},{"id":"unreal-int-2-2","title":"TArray and TMap","file":"lesson-2-2.json","version":1,"estimatedMinutes":12}]}

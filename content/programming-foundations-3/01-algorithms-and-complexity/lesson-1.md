@@ -19,12 +19,14 @@ A recursive function solves a problem by calling itself with a smaller instance.
 - A base case that returns without another recursive call
 - A progress step that moves every call towards that base case
 
-```text
-function countDown(n)
-    if n <= 0
+```python
+def count_down(n):
+    if n <= 0:
         return
-    display n
-    countDown(n - 1)
+    print(n)
+    count_down(n - 1)
+
+count_down(3)
 ```
 
 Recursion naturally represents trees and divide-and-conquer algorithms, but iteration may be clearer for a simple sequence. Recursive calls also consume call-stack space. Choose the form that makes correctness and resource use easiest to reason about.

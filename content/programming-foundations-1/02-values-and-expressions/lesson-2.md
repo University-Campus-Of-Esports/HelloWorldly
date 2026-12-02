@@ -2,12 +2,14 @@
 
 A **literal** is a value written directly, such as `42`, `3.5`, `true` or `"Ada"`. A **variable** associates a meaningful name with a value:
 
-```text
-playerName = "Ada"
+```python
+player_name = "Ada"
 score = 0
 ```
 
 Assignment stores the value on the right in the variable on the left. It is not the same as a mathematical equality. After `score = score + 5`, the new score is five greater than its previous value.
+
+{{visual:variable-state}}
 
 A **constant** names a value that should not change while the program runs, such as a fixed maximum number of attempts.
 
@@ -21,10 +23,10 @@ Types prevent meaningless operations and affect results. Dividing two whole numb
 
 An **expression** combines values, variables and operators to produce a value:
 
-```text
+```python
 subtotal = price * quantity
-isAffordable = subtotal <= balance
-message = "Hello, " + playerName
+is_affordable = subtotal <= balance
+message = "Hello, " + player_name
 ```
 
 Arithmetic operators calculate numbers. Comparison operators such as `<`, `>=` and `==` produce Booleans. Logical operators combine Boolean values: AND requires both conditions, while OR requires at least one.

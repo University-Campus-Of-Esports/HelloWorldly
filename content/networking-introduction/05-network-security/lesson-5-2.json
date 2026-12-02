@@ -1,0 +1,8 @@
+{
+  "id": "net-5-2", "title": "A Secure Network Checklist", "introduction": "Routine configuration and maintenance prevent many avoidable network risks.", "content": "lesson-5-2.md",
+  "learningOutcomes": ["Apply basic network security habits.", "Explain why least privilege and updates matter."],
+  "activities": [
+    { "id": "net-5-2-a1", "type": "multiple-choice", "question": "Which action best improves the security of a new home router?", "options": ["Replace default administrator credentials and install updates", "Publish its administrator password", "Disable all encryption", "Give every visitor administrator access"], "correctIndex": 0, "explanation": "Unique administrator credentials and current firmware remove two common sources of avoidable risk." },
+    { "id": "net-5-2-a2", "type": "true-false", "question": "Least privilege means granting only the access needed for a task.", "correct": true, "explanation": "Restricting permissions and network access reduces what mistakes or compromised accounts can affect." }
+  ]
+}

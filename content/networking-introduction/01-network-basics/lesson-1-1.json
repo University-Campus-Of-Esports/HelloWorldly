@@ -1,0 +1,10 @@
+{
+  "id": "net-1-1", "title": "What Is a Network?", "introduction": "A computer network connects devices so that they can exchange data and share services.", "content": "lesson-1-1.md",
+  "learningOutcomes": ["Define a computer network.", "Identify clients, servers and network links."],
+  "keyTerms": [{ "term": "Client", "definition": "A program or device that requests a service." }, { "term": "Server", "definition": "A program or device that provides a service." }],
+  "visuals": [{ "id": "network-roles", "kind": "image", "src": "assets/network-roles.png", "alt": "A laptop client connects to a server and receives a web page.", "caption": "Clients request services; servers provide them.", "description": "A laptop acts as the client. It sends a request across a Wi-Fi or cable connection. The server receives the request and provides the page." }],
+  "activities": [
+    { "id": "net-1-1-a1", "type": "multiple-choice", "question": "What is the main purpose of a computer network?", "options": ["To let devices exchange data and services", "To increase each screen's resolution", "To replace every operating system", "To store data only on keyboards"], "correctIndex": 0, "explanation": "Networks provide communication paths through which connected devices exchange data and access services." },
+    { "id": "net-1-1-a2", "type": "true-false", "question": "A device can act as both a client and a server in different interactions.", "correct": true, "explanation": "Client and server describe roles in an interaction, so one device can perform either role at different times." }
+  ]
+}

@@ -27,8 +27,26 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 24
+      - name: Set up .NET for code example checks
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
       - name: Validate course content
-        run: node scripts/validate-content.js
+        run: |
+          node --check js/content.js
+          node --check js/activities.js
+          node --check js/settings.js
+          node --check js/app.js
+          node --check js/code-runner.js
+          node --check js/code-worker.js
+          node scripts/validate-content.js
+          node scripts/audit-language.js
+          node scripts/test-code-examples.js
+          node scripts/test-worker-messages.js
+          node scripts/test-code-runner.js
+          node scripts/test-native-introductions.js
+          node scripts/check-cache-versions.js
+          python3 scripts/test-python-examples.py
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
       - name: Upload static site

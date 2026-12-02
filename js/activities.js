@@ -8,11 +8,11 @@
     return node;
   }
 
-  function feedback(container, correct, explanation) {
+  function feedback(container, correct, explanation, prompt) {
     let message = container.querySelector(".feedback");
     if (!message) { message = element("p", "feedback"); message.setAttribute("role", "status"); container.append(message); }
-    message.className = `feedback ${correct ? "correct" : "incorrect"}`;
-    message.textContent = correct ? "Correct." : "Not quite. Try again.";
+    message.className = `feedback ${correct ? "correct" : prompt ? "prompt" : "incorrect"}`;
+    message.textContent = correct ? "Correct." : prompt ? prompt : "Not quite. Review the question and try again.";
     if (correct && explanation) message.append(element("span", "", explanation));
   }
 
@@ -35,7 +35,7 @@
     container.append(fieldset);
     container.append(checkButton(() => {
       const selected = fieldset.querySelector("input:checked");
-      if (!selected) { feedback(container, false); return; }
+      if (!selected) { feedback(container, false, "", "Choose an answer first."); return; }
       const correct = Number(selected.value) === correctIndex;
       if (correct) Progress.completeActivity(activity.id, lessonId, lessonVersion);
       feedback(container, correct, activity.explanation);
@@ -68,8 +68,9 @@
       row.append(element("span", "", item.text));
       const up = element("button", "button button-secondary button-small", "Up"); up.type = "button"; up.setAttribute("aria-label", `Move ${item.text} up`);
       const down = element("button", "button button-secondary button-small", "Down"); down.type = "button"; down.setAttribute("aria-label", `Move ${item.text} down`);
-      up.addEventListener("click", () => { const previous = row.previousElementSibling; if (previous) { list.insertBefore(row, previous); row.focus(); } });
-      down.addEventListener("click", () => { const next = row.nextElementSibling; if (next) { list.insertBefore(next, row); row.focus(); } });
+      const announcePosition = () => feedback(container, false, "", `${item.text} is now in position ${Array.from(list.children).indexOf(row) + 1}.`);
+      up.addEventListener("click", () => { const previous = row.previousElementSibling; if (previous) { list.insertBefore(row, previous); up.focus(); announcePosition(); } });
+      down.addEventListener("click", () => { const next = row.nextElementSibling; if (next) { list.insertBefore(next, row); down.focus(); announcePosition(); } });
       row.tabIndex = -1; row.append(up, down); list.append(row);
     });
     container.append(question, list);

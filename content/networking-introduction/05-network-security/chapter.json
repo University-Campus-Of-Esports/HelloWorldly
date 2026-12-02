@@ -1,0 +1,7 @@
+{
+  "id": "network-security", "title": "Network Security", "description": "Learn practical principles for safer network communication.",
+  "lessons": [
+    { "id": "net-5-1", "title": "Threats and Defences", "file": "lesson-5-1.json", "version": 1, "estimatedMinutes": 10 },
+    { "id": "net-5-2", "title": "A Secure Network Checklist", "file": "lesson-5-2.json", "version": 1, "estimatedMinutes": 10 }
+  ]
+}

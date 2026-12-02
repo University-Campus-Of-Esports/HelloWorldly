@@ -1,0 +1,8 @@
+{
+  "id": "net-1-2", "title": "Devices and Network Scope", "introduction": "Network devices connect hosts and move traffic across networks of different sizes.", "content": "lesson-1-2.md",
+  "learningOutcomes": ["Distinguish switches, routers and access points.", "Compare LANs and WANs."],
+  "activities": [
+    { "id": "net-1-2-a1", "type": "multiple-choice", "question": "Which device normally connects different IP networks?", "options": ["Router", "Keyboard", "Monitor", "Printer"], "correctIndex": 0, "explanation": "A router forwards packets between different IP networks." },
+    { "id": "net-1-2-a2", "type": "true-false", "question": "A LAN usually covers a smaller area than a WAN.", "correct": true, "explanation": "A local area network covers a limited site, while a wide area network connects locations over larger distances." }
+  ]
+}

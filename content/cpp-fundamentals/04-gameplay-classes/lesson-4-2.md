@@ -15,7 +15,7 @@ if (IsValid(CurrentTarget))
 }
 ```
 
-`->` accesses a member through a pointer. Unreal's `IsValid` checks that a UObject pointer is non-null and that the object is not pending destruction. A simple `if (CurrentTarget)` only checks for null, which may be sufficient in tightly controlled code but does not perform the extra UObject validity check.
+`->` accesses a member through a pointer. Unreal's `IsValid` checks that a UObject pointer is non-null and not pending destruction. A simple `if (CurrentTarget)` only checks for null. That may be enough in controlled code, but it does not perform the extra UObject validity check.
 
 ## Reflected object properties
 
@@ -26,8 +26,8 @@ UPROPERTY(EditAnywhere, Category = "Targeting")
 TObjectPtr<AActor> CurrentTarget;
 ```
 
-`UPROPERTY` makes the reference visible to Unreal's reflection and object-tracking systems. `TObjectPtr` is a wrapper used for UObject properties while behaving much like a pointer in ordinary access. Project and engine-version conventions determine where raw UObject pointers or other pointer wrappers are appropriate.
+`UPROPERTY` makes the reference visible to Unreal's reflection and object-tracking systems. `TObjectPtr` is a wrapper used for UObject properties while behaving much like a pointer in ordinary access. Team and engine-version conventions determine where raw UObject pointers or other pointer wrappers are appropriate.
 
 Do not manually `delete` an Actor or UObject managed by Unreal. Actors are normally removed with `Destroy`, while UObjects are reclaimed when the engine determines that no tracked strong references keep them alive.
 
-References (`Type&`) differ from pointers: a reference aliases an existing value and is normally expected to be valid, while a pointer can explicitly be `nullptr`. Choose the form that communicates whether “no object” is a legitimate state.
+References (`Type&`) differ from pointers. A reference aliases an existing value and is normally expected to be valid. A pointer can explicitly be `nullptr`. Choose the form that communicates whether “no object” is a legitimate state.

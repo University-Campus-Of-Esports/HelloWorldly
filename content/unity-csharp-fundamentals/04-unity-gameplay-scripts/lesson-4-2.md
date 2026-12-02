@@ -9,7 +9,7 @@ A field can hold a reference to a component, GameObject or prefab asset. A priva
 
 An unassigned reference has a null value. Check optional references before using them, and report required configuration clearly:
 
-```csharp
+```csharp-static
 if (projectilePrefab == null)
 {
     Debug.LogError("Projectile prefab is not assigned", this);

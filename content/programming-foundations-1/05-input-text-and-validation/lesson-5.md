@@ -2,17 +2,19 @@
 
 Keyboard input normally arrives as text, even when the user intends to enter a number. **Parsing** attempts to convert that text into a required type. **Validation** checks whether the converted value obeys the program's rules. These are separate questions: `-4` can be parsed as an integer but is not a valid age.
 
-```text
-repeat
-    read ageText
-    if ageText cannot be parsed as an integer
-        display "Enter a whole number"
-    else if age is outside 0 to 120
-        display "Enter an age from 0 to 120"
-until age is valid
+```python
+age_text = "27"  # In an interactive program, a user could provide this text.
+if not age_text.isdigit():
+    print("Enter a whole number")
+else:
+    age = int(age_text)
+    if 0 <= age <= 120:
+        print(f"Accepted age: {age}")
+    else:
+        print("Enter an age from 0 to 120")
 ```
 
-Never use a fallback such as zero when zero is also a legitimate value; the program would lose the distinction between valid input and failure.
+Do not use zero as a fallback when zero is also a valid value. The program would lose the distinction between valid input and failure.
 
 ## Helpful validation
 

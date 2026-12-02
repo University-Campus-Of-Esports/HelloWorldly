@@ -1,0 +1,1 @@
+{"id":"csharp-language-shape","title":"The Shape of C#","description":"Read C# statements, methods and namespaces.","lessons":[{"id":"csharp-intro-1-1","title":"Statements and Methods","file":"lesson-1-1.json","version":1,"estimatedMinutes":12},{"id":"csharp-intro-1-2","title":"Namespaces and Assemblies","file":"lesson-1-2.json","version":1,"estimatedMinutes":12}]}

@@ -1,0 +1,1 @@
+{"id":"architecture-practice","title":"Gameplay Architecture","description":"Apply small patterns that keep gameplay code understandable.","lessons":[{"id":"unity-int-5-1","title":"State Machines","file":"lesson-5-1.json","version":1,"estimatedMinutes":12},{"id":"unity-int-5-2","title":"Dependency Injection Basics","file":"lesson-5-2.json","version":1,"estimatedMinutes":12}]}

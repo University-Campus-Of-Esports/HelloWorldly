@@ -1,0 +1,1 @@
+{"id":"debugging-tools","title":"Debugging Tools","description":"Validate assumptions and read focused UE_LOG output.","lessons":[{"id":"unreal-int-4-1","title":"UE_LOG Categories and Verbosity","file":"lesson-4-1.json","version":1,"estimatedMinutes":12},{"id":"unreal-int-4-2","title":"ensure, check and Validation","file":"lesson-4-2.json","version":1,"estimatedMinutes":12}]}

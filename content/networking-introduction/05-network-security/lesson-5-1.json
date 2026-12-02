@@ -1,0 +1,10 @@
+{
+  "id": "net-5-1", "title": "Threats and Defences", "introduction": "Network security protects confidentiality, integrity and availability with several complementary controls.", "content": "lesson-5-1.md",
+  "learningOutcomes": ["Describe common network threats.", "Match basic controls to security goals."],
+  "keyTerms": [{ "term": "Firewall", "definition": "A control that allows or blocks network traffic using rules." }, { "term": "Defence in depth", "definition": "Using several security controls so one failure does not expose everything." }],
+  "visuals": [{ "id": "defence-in-depth", "kind": "image", "src": "assets/defence-in-depth.png", "alt": "Updates, authentication, a firewall and backups form several layers of defence.", "caption": "Security controls work together rather than replacing one another.", "description": "Updates remove known flaws. Authentication checks identity. A firewall filters traffic. Backups support recovery. Together they reduce the risk if one control fails." }],
+  "activities": [
+    { "id": "net-5-1-a1", "type": "multiple-choice", "question": "What is a firewall primarily used to do?", "options": ["Allow or block network traffic according to rules", "Repair broken fibre automatically", "Translate every document", "Increase monitor brightness"], "correctIndex": 0, "explanation": "A firewall enforces rules about which network traffic may pass." },
+    { "id": "net-5-1-a2", "type": "true-false", "question": "Encryption can protect the confidentiality of data in transit.", "correct": true, "explanation": "Strong, correctly implemented encryption makes intercepted traffic unreadable without the key." }
+  ]
+}

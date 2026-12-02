@@ -2,21 +2,23 @@
 
 A **list** stores an ordered group of values. It can begin empty, accept new items, report its size and provide items by position. Lists usually allow duplicates. Many languages call a fixed-size sequence an array and provide a separate resizable list.
 
-```text
+```python
 scores = [8, 10, 7]
-append 9 to scores
-display scores[0]
+scores.append(9)
+print(scores[0])
 ```
 
 Positions commonly start at zero. A valid position must be at least zero and less than the list size.
+
+{{visual:collection}}
 
 ## Traversal and accumulation
 
 Use a for-each loop when the item matters but its position does not:
 
-```text
+```python
 total = 0
-for each score in scores
+for score in scores:
     total = total + score
 ```
 

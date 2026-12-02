@@ -1,6 +1,6 @@
 ## A practical definition
 
-**Artificial intelligence (AI)** describes computer systems designed to perform tasks associated with human abilities, such as recognising an object, understanding a request, finding a useful pattern or choosing an action. An AI system does not need to copy a human mind. It needs to produce a useful result for a task that involves some form of judgement, prediction or generation.
+**Artificial intelligence (AI)** describes computer systems designed to perform tasks associated with human abilities. These tasks include recognising objects, understanding requests, finding patterns and choosing actions. An AI system does not need to copy a human mind. It needs to produce a useful result involving judgement, prediction or generation.
 
 AI systems often receive an input and produce an output. A photo application might receive pixels and output the names of objects it detects. A translation tool receives text in one language and generates text in another. A fraud detector receives details of a payment and estimates whether it looks unusual.
 

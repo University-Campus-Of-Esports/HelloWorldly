@@ -1,5 +1,7 @@
 ## Requests are uncertain
 
+{{visual:api-request}}
+
 An application commonly calls an **API** by sending a request and interpreting a response. A contract defines the operation, required inputs, successful output and possible errors. Validate both outgoing assumptions and incoming data; a remote response is outside your program's control.
 
 Network work has latency and partial failure. A request may time out after the server processed it, so retrying can accidentally repeat an action. Operations that can safely be repeated are called **idempotent**. Other operations may require a unique request identifier or a status check before retrying.

@@ -1,0 +1,1 @@
+{"id":"cpp-language-shape","title":"The Shape of C++","description":"Read source files, functions and compilation units.","lessons":[{"id":"cpp-intro-1-1","title":"Source Files and Functions","file":"lesson-1-1.json","version":1,"estimatedMinutes":12},{"id":"cpp-intro-1-2","title":"Headers, Namespaces and Compilation","file":"lesson-1-2.json","version":1,"estimatedMinutes":12}]}

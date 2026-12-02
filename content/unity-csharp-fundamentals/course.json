@@ -1,20 +1,21 @@
 {
   "schemaVersion": 1,
   "id": "unity-csharp-fundamentals",
-  "title": "Unity C# Essentials",
+  "title": "Introduction to Unity C#",
+  "icon": "🎮",
   "description": "Learn introductory C# through Unity components, conventions and gameplay-focused examples.",
-  "overview": "This focused course introduces the C# syntax and Unity concepts needed to read and modify small gameplay scripts. It connects variables, decisions and methods to GameObjects, components and the MonoBehaviour lifecycle. Programming Foundations I is recommended for complete beginners.",
-  "categories": ["technology", "games"],
+  "overview": "This focused course introduces the C# syntax and Unity concepts needed to read and modify small gameplay scripts. It connects variables, decisions and methods to GameObjects, components and the MonoBehaviour lifecycle. Lesson editors use a clearly labelled browser compatibility mode for authentic Unity syntax and console feedback; they do not load scenes or physics. Programming Foundations I is recommended for complete beginners.",
+  "categories": ["game development"],
   "topics": ["programming", "c#", "unity", "game development"],
   "difficulty": "beginner",
   "series": { "id": "unity-csharp", "part": 1, "label": "I" },
   "estimatedMinutes": 130,
-  "prerequisites": ["Programming Foundations I or equivalent"],
+  "prerequisites": ["programming-foundations-1", "csharp-introduction"],
   "tools": ["Unity", "C# editor"],
   "status": "published",
   "furtherStudy": [
     { "title": "Microsoft C# documentation", "url": "https://learn.microsoft.com/en-us/dotnet/csharp/", "description": "Official tutorials and reference material for the C# language." },
-    { "title": "Unity MonoBehaviour reference", "url": "https://docs.unity3d.com/ScriptReference/MonoBehaviour.html", "description": "Unity's reference for component scripts and lifecycle messages." }
+    { "title": "Unity MonoBehaviour reference", "url": "https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/monobehaviour", "description": "Unity's reference for component scripts and lifecycle messages." }
   ],
   "chapters": [
     { "id": "csharp-foundations", "manifest": "01-csharp-foundations/chapter.json" },

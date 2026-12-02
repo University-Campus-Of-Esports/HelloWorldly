@@ -15,6 +15,36 @@
   function showStatus(text, error) { app.replaceChildren(node("p", error ? "error" : "status", text)); }
   function allLessonEntries(course) { return course.chapters.flatMap(chapter => chapter.lessons); }
   function courseById(id) { return loadedCourses.find(course => course.id === id); }
+  function courseLanguage(course) {
+    const topics = new Set(course.topics || []);
+    if (topics.has("c++") || topics.has("unreal engine") || course.id === "cpp-fundamentals") return "cpp";
+    if (topics.has("c#") || topics.has("unity") || course.id === "unity-csharp-fundamentals") return "csharp";
+    return "python";
+  }
+  const courseDiagramMap = {
+    "programming-foundations-1": { steps: ["Problem", "Algorithm", "Code", "Test"], caption: "Turn a problem into a tested program." },
+    "programming-foundations-2": { steps: ["Data", "Object", "Transform", "Verify"], caption: "Represent data, change it, then check the result." },
+    "programming-foundations-3": { steps: ["Design", "Boundary", "Async work", "Secure result"], caption: "Design a boundary before data moves through a system." },
+    "ai-fundamentals": { steps: ["Examples", "Model", "Evaluation", "Human decision"], caption: "AI systems learn from examples and need human evaluation." },
+    "networking-introduction": { steps: ["Device", "Address", "Protocol", "Delivery"], caption: "Networks deliver messages between addressed devices." },
+    "csharp-introduction": { steps: ["C# syntax", ".NET types", "Library API", "Application"], caption: "C# language features combine with .NET libraries to build applications." },
+    "unity-csharp-fundamentals": { steps: ["C# script", "Component", "Lifecycle", "GameObject"], caption: "Unity attaches C# components to GameObjects and calls lifecycle methods." },
+    "unity-csharp-intermediate": { steps: ["Serialized data", "Component", "Frame time", "Debug output"], caption: "Tune reusable Unity components, update them safely and inspect their output." },
+    "cpp-introduction": { steps: ["Source", "Compiler", "Standard library", "Native program"], caption: "C++ source is compiled with standard-library building blocks into a native program." },
+    "cpp-fundamentals": { steps: ["C++ class", "Unreal reflection", "Actor lifecycle", "UE_LOG"], caption: "Unreal extends C++ classes with reflection, lifecycle hooks and logging." },
+    "unreal-cpp-intermediate": { steps: ["Component", "Reflection", "Container", "Runtime system"], caption: "Compose Unreal systems from reflected components, data containers and runtime services." }
+  };
+  function conceptDiagram(course, lesson) {
+    const diagram = node("figure", "concept-diagram");
+    diagram.setAttribute("role", "img");
+    const definition = courseDiagramMap[course.id] || { steps: (course.topics || [course.title]).slice(0, 4), caption: `${course.title}: connect the listed topics to the lesson example.` };
+    const steps = definition.steps;
+    diagram.setAttribute("aria-label", `${steps.join(", then ")}. Concept map for ${lesson.title}.`);
+    const flow = node("div", "concept-diagram-flow");
+    steps.forEach((step, index) => { flow.append(node("span", "concept-diagram-step", step)); if (index < steps.length - 1) flow.append(node("span", "concept-diagram-arrow", "→")); });
+    diagram.append(flow, node("figcaption", "", definition.caption));
+    return diagram;
+  }
   function minutesLabel(minutes) {
     if (!minutes) return "";
     if (minutes < 60) return `${minutes} min`;
@@ -24,7 +54,12 @@
   }
   function addBadges(parent, values) {
     const badges = node("div", "badges");
-    values.filter(Boolean).forEach(value => badges.append(node("span", "badge", value)));
+    values.filter(Boolean).forEach(value => {
+      const label = typeof value === "string" ? value : value.label;
+      const kind = typeof value === "string" ? "" : value.kind;
+      const slug = String(label).toLocaleLowerCase("en-GB").replace(/[^a-z0-9+#]+/g, "-").replace(/^-|-$/g, "");
+      badges.append(node("span", `badge ${kind ? `badge-${kind}` : ""} tag-${slug}`, label));
+    });
     if (badges.children.length) parent.append(badges);
   }
   function progressBar(done, total, label) {
@@ -89,6 +124,30 @@
     return activity;
   }
 
+  function genericQuizQuestions(course) {
+    const primaryTopic = (course.topics && course.topics[0]) || "the course subject";
+    return [
+      {
+        id: `generic-${course.id}-topic`, type: "multiple-choice",
+        question: `Which topic is central to ${course.title}?`,
+        options: [primaryTopic, "creative writing", "music theory", "ancient history"], correctIndex: 0,
+        explanation: `${course.title} lists ${primaryTopic} as a core topic.`
+      },
+      {
+        id: `generic-${course.id}-level`, type: "multiple-choice",
+        question: `What difficulty level is ${course.title}?`,
+        options: [course.difficulty, ...["beginner", "intermediate", "advanced"].filter(level => level !== course.difficulty)], correctIndex: 0,
+        explanation: `${course.title} is marked as a ${course.difficulty} course.`
+      },
+      {
+        id: `generic-${course.id}-practice`, type: "true-false",
+        question: `Reviewing explanations after answering questions can reinforce ideas from ${course.title}.`,
+        correct: true,
+        explanation: "Active recall followed by feedback helps you check and strengthen your understanding."
+      }
+    ];
+  }
+
   async function initialise() {
     const indexUrl = new URL("content/courses.json", document.baseURI).href;
     const index = await Content.loadJSON(indexUrl);
@@ -106,9 +165,10 @@
     card.dataset.category = (course.categories || []).join("|");
     card.dataset.topic = (course.topics || []).join("|");
     card.dataset.difficulty = course.difficulty || "";
+    card.append(node("p", "course-icon", course.icon || "📘"));
     card.append(node("p", "eyebrow", `${lessons.length} lessons · ${minutesLabel(course.estimatedMinutes)}`));
     card.append(node("h3", "", course.title), node("p", "", course.description));
-    addBadges(card, [course.difficulty, ...(course.categories || []), ...(course.topics || []).slice(0, 2), course.series && `Part ${course.series.label}`]);
+    addBadges(card, [{ label: course.difficulty, kind: "difficulty" }, ...(course.topics || []).slice(0, 3).map(label => ({ label, kind: "topic" }))]);
     card.append(progressBar(Progress.countLessons(lessons), lessons.length));
     return card;
   }
@@ -134,6 +194,7 @@
     }
 
     fragment.append(node("h2", "", "Explore courses"));
+    const sandboxLink = link("Open the code sandbox →", "#/sandbox"); sandboxLink.className = "button button-secondary inline-button"; fragment.append(sandboxLink);
     const filters = node("form", "filters");
     filters.addEventListener("submit", event => event.preventDefault());
     const searchLabel = node("label", "", "Search");
@@ -182,14 +243,26 @@
     const crumbs = node("nav", "breadcrumbs"); crumbs.setAttribute("aria-label", "Breadcrumb");
     crumbs.append(link("Home", "#/"), document.createTextNode(" / Course"));
     const seriesName = course.series && course.series.id.replace(/-/g, " ");
-    fragment.append(crumbs, node("p", "eyebrow", course.series ? `${seriesName} · Part ${course.series.label}` : "Course"), node("h1", "", course.title), node("p", "lede", course.description));
-    addBadges(fragment, [course.difficulty, ...(course.categories || []), ...(course.topics || []), minutesLabel(course.estimatedMinutes)]);
+    fragment.append(crumbs, node("p", "course-icon course-icon-large", course.icon || "📘"), node("p", "eyebrow", course.series ? `${seriesName} · Part ${course.series.label}` : "Course"), node("h1", "", course.title), node("p", "lede", course.description));
+    addBadges(fragment, [{ label: course.difficulty, kind: "difficulty" }, ...(course.topics || []).map(label => ({ label, kind: "topic" })), { label: minutesLabel(course.estimatedMinutes), kind: "time" }]);
     if (course.overview) {
       const overview = node("section", "course-overview");
       overview.append(node("h2", "", "About this course"), node("p", "", course.overview));
-      if (course.prerequisites && course.prerequisites.length) overview.append(node("p", "", `Prerequisites: ${course.prerequisites.join(", ")}.`));
       if (course.tools && course.tools.length) overview.append(node("p", "", `Useful tools: ${course.tools.join(", ")}.`));
       fragment.append(overview);
+    }
+    if (course.prerequisites && course.prerequisites.length) {
+      const prerequisite = node("aside", "prerequisite-card");
+      prerequisite.append(node("p", "eyebrow", "Recommended first"), node("h2", "", "Prepare for this course"), node("p", "", "These courses introduce ideas used here. They are recommended, not required."));
+      const links = node("div", "prerequisite-links");
+      course.prerequisites.forEach(id => {
+        const requiredCourse = courseById(id);
+        if (!requiredCourse) return;
+        const prerequisiteLink = link(`${requiredCourse.icon || "📘"} ${requiredCourse.title} →`, `#/course/${encodeURIComponent(requiredCourse.id)}`);
+        prerequisiteLink.className = "button button-secondary inline-button";
+        links.append(prerequisiteLink);
+      });
+      prerequisite.append(links); fragment.append(prerequisite);
     }
     fragment.append(progressBar(Progress.countLessons(lessonEntries), lessonEntries.length));
     const nextLesson = lessonEntries.find(entry => !Progress.isLessonComplete(entry.id, entry.version));
@@ -198,7 +271,7 @@
       continueLink.className = "button inline-button";
       fragment.append(continueLink);
     }
-    const practiceLink = link("Today’s practice mix →", `#/course/${encodeURIComponent(course.id)}/practice`);
+    const practiceLink = link("Take today’s quiz →", `#/course/${encodeURIComponent(course.id)}/quiz`);
     practiceLink.className = "button button-secondary inline-button daily-practice-link";
     fragment.append(practiceLink);
     course.chapters.forEach((chapter, chapterIndex) => {
@@ -255,32 +328,105 @@
     Progress.visit(course.id, lesson.id);
     const allLessons = course.chapters.flatMap(chapter => chapter.lessons.map(entry => ({ chapter, entry })));
     const position = allLessons.findIndex(item => item.entry.id === lessonId);
+    function showCompletion() {
+      const screen = node("section", "completion-screen");
+      screen.setAttribute("role", "status");
+      screen.setAttribute("aria-labelledby", "completion-title");
+      const burst = node("div", "completion-burst", "★"); burst.setAttribute("aria-hidden", "true");
+      const heading = node("h1", "", "Lesson complete!"); heading.id = "completion-title";
+      const next = allLessons[position + 1];
+      const message = next ? `You finished ${targetEntry.title}. Ready for the next small step?` : `You finished every lesson in ${course.title}.`;
+      const actions = node("div", "completion-actions");
+      const home = node("a", "button", "Back to main menu"); home.href = "#/";
+      const nextLink = node("a", "button", next ? "Next lesson →" : "Back to course →"); nextLink.href = next ? `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(next.entry.id)}` : `#/course/${encodeURIComponent(course.id)}`;
+      actions.append(home, nextLink);
+      screen.append(burst, heading, node("p", "lede", message), node("p", "completion-note", "Your progress is saved on this device."), actions);
+      app.replaceChildren(screen); document.title = `Lesson complete — ${course.title}`;
+      heading.tabIndex = -1; heading.focus();
+    }
     const fragment = document.createDocumentFragment();
     const crumbs = node("nav", "breadcrumbs"); crumbs.setAttribute("aria-label", "Breadcrumb");
     crumbs.append(link("Home", "#/"), document.createTextNode(" / "), link(course.title, `#/course/${encodeURIComponent(course.id)}`), document.createTextNode(` / ${targetChapter.title}`));
     const status = node("p", "complete-mark", Progress.isLessonComplete(lesson.id, targetEntry.version) ? "Lesson complete" : "Complete every activity to finish this lesson.");
     status.id = "lesson-status"; status.setAttribute("aria-live", "polite");
-    fragment.append(crumbs, node("p", "eyebrow", `Lesson ${position + 1} of ${allLessons.length} · ${minutesLabel(targetEntry.estimatedMinutes)}`), node("h1", "", lesson.title), node("p", "lede", lesson.introduction));
-    const outcomeTitle = node("h2", "", "Learning outcomes");
+    fragment.append(crumbs, node("p", "eyebrow", `Lesson ${position + 1} of ${allLessons.length} · ${minutesLabel(targetEntry.estimatedMinutes)}`), node("h1", "", lesson.title));
+    const stage = node("section", "lesson-stage");
+    const stepStatus = node("p", "step-status"); stepStatus.setAttribute("aria-live", "polite");
+    const stepProgress = node("div", "step-progress"); stepProgress.setAttribute("aria-hidden", "true");
+    const pages = [];
+    const overviewPage = node("section", "lesson-page");
+    overviewPage.append(node("p", "eyebrow", "Lesson overview"), node("p", "lede", lesson.introduction), node("h2", "", "What you will learn"));
     const outcomes = node("ul", "outcomes"); lesson.learningOutcomes.forEach(outcome => outcomes.append(node("li", "", outcome)));
-    const content = node("article", "lesson-content"); content.innerHTML = Content.renderMarkdown(lesson.markdown);
-    const activityTitle = node("h2", "", "Activities");
-    const activityArea = node("div"); lesson.activities.forEach(activity => activityArea.append(Activities.render(activity, lesson.id, targetEntry.version)));
+    overviewPage.append(outcomes); pages.push({ element: overviewPage, activities: [] });
+    overviewPage.append(conceptDiagram(course, lesson));
+    const rendered = node("article", "lesson-content"); rendered.innerHTML = Content.renderMarkdown(lesson.markdown, lesson.visuals, lesson.lessonUrl);
+    let currentPage;
+    Array.from(rendered.childNodes).forEach(child => {
+      if (!currentPage || child.nodeName === "H2") {
+        currentPage = node("section", "lesson-page lesson-content");
+        pages.push({ element: currentPage, activities: [] });
+      }
+      currentPage.append(child);
+    });
+    pages.forEach(page => CodeRunner.enhance(page.element));
+    if (lesson.keyTerms && lesson.keyTerms.length) {
+      const termsSection = node("section", "key-terms");
+      termsSection.append(node("h2", "", "Key terms"));
+      const terms = node("dl");
+      lesson.keyTerms.forEach(item => terms.append(node("dt", "", item.term), node("dd", "", item.definition)));
+      termsSection.append(terms); pages[pages.length - 1].element.append(termsSection);
+    }
+    lesson.activities.forEach((activity, index) => {
+      const pageIndex = Math.max(1, Math.round(((index + 1) * (pages.length - 1)) / lesson.activities.length));
+      const check = node("section", "page-check");
+      check.append(node("h2", "", "Check your understanding"), Activities.render(activity, lesson.id, targetEntry.version));
+      pages[pageIndex].element.append(check); pages[pageIndex].activities.push(activity);
+    });
+    pages.forEach((page, index) => { page.element.hidden = index !== 0; stage.append(page.element); });
+    const stepControls = node("nav", "step-controls"); stepControls.setAttribute("aria-label", "Lesson steps");
+    const previousStep = node("button", "button button-secondary", "← Back"); previousStep.type = "button";
+    const nextStep = node("button", "button", "Next →"); nextStep.type = "button";
+    let pageIndex = 0;
+    function pageComplete(page) { return page.activities.every(activity => Progress.isActivityComplete(activity.id, targetEntry.version)); }
+    function showPage(index) {
+      pageIndex = Math.max(0, Math.min(index, pages.length - 1));
+      pages.forEach((page, itemIndex) => { page.element.hidden = itemIndex !== pageIndex; });
+      stepStatus.textContent = `Step ${pageIndex + 1} of ${pages.length}`;
+      stepProgress.style.setProperty("--step-progress", `${((pageIndex + 1) / pages.length) * 100}%`);
+      previousStep.disabled = pageIndex === 0;
+      nextStep.textContent = pageIndex === pages.length - 1 ? "Finish lesson" : "Next →";
+      nextStep.disabled = !pageComplete(pages[pageIndex]);
+      const heading = pages[pageIndex].element.querySelector("h2");
+      if (heading && index !== 0) { heading.tabIndex = -1; heading.focus(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
     function updateCompletion() {
       if (lesson.activities.every(activity => Progress.isActivityComplete(activity.id, targetEntry.version))) {
         Progress.completeLesson(lesson.id, targetEntry.version); status.textContent = "Lesson complete";
       }
+      nextStep.disabled = !pageComplete(pages[pageIndex]);
     }
-    activityArea.addEventListener("activitycomplete", updateCompletion); updateCompletion();
+    stage.addEventListener("activitycomplete", updateCompletion);
+    previousStep.addEventListener("click", () => showPage(pageIndex - 1));
+    nextStep.addEventListener("click", () => {
+      if (pageIndex < pages.length - 1) showPage(pageIndex + 1);
+      else {
+        updateCompletion();
+        showCompletion();
+      }
+    });
+    stepControls.append(previousStep, nextStep); stage.prepend(stepStatus, stepProgress); stage.append(stepControls);
+    updateCompletion(); showPage(0);
     const nav = node("nav", "lesson-nav"); nav.setAttribute("aria-label", "Lesson navigation");
     if (position > 0) nav.append(link(`← ${allLessons[position - 1].entry.title}`, `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(allLessons[position - 1].entry.id)}`)); else nav.append(node("span"));
     if (position < allLessons.length - 1) nav.append(link(`${allLessons[position + 1].entry.title} →`, `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(allLessons[position + 1].entry.id)}`));
     else nav.append(link("Back to course →", `#/course/${encodeURIComponent(course.id)}`));
-    fragment.append(outcomeTitle, outcomes, content, activityTitle, activityArea, status, nav);
+    status.tabIndex = -1;
+    fragment.append(stage, status, nav);
     app.replaceChildren(fragment); document.title = `${lesson.title} — HelloWordly`;
   }
 
-  async function renderDailyPractice(courseId, currentRender) {
+  async function renderDailyQuiz(courseId, currentRender) {
     const course = courseById(courseId);
     if (!course) throw new Error("That course could not be found.");
     const date = localDateKey();
@@ -290,16 +436,21 @@
       lesson: await Content.loadLesson(chapter, entry)
     }))));
     if (currentRender !== renderNumber) return;
-    const pool = lessonSources.flatMap(source => source.lesson.activities.map(activity => ({ activity, title: source.lesson.title })));
+    const quizTypes = new Set(["multiple-choice", "true-false"]);
+    const lessonPool = lessonSources.flatMap(source => source.lesson.activities
+      .filter(activity => quizTypes.has(activity.type))
+      .map(activity => ({ activity, title: source.lesson.title })));
+    const genericPool = genericQuizQuestions(course).map(activity => ({ activity, title: "Course overview" }));
+    const pool = [...lessonPool, ...genericPool];
     const selected = shuffle(pool, random).slice(0, Math.min(6, pool.length)).map(source => ({
       title: source.title,
       activity: dailyActivity(source.activity, date, random)
     }));
     const fragment = document.createDocumentFragment();
     const crumbs = node("nav", "breadcrumbs"); crumbs.setAttribute("aria-label", "Breadcrumb");
-    crumbs.append(link("Home", "#/"), document.createTextNode(" / "), link(course.title, `#/course/${encodeURIComponent(course.id)}`), document.createTextNode(" / Daily practice"));
-    fragment.append(crumbs, node("p", "eyebrow", date), node("h1", "", `${course.title}: daily practice`));
-    fragment.append(node("p", "lede", "Six questions are selected and shuffled from across this course. The mix stays consistent today and changes on your next local calendar day."));
+    crumbs.append(link("Home", "#/"), document.createTextNode(" / "), link(course.title, `#/course/${encodeURIComponent(course.id)}`), document.createTextNode(" / Daily quiz"));
+    fragment.append(crumbs, node("p", "eyebrow", date), node("h1", "", `${course.title}: daily quiz`));
+    fragment.append(node("p", "lede", "Six quiz questions are selected from this course and its overview. The quiz stays consistent today and changes on your next local calendar day."));
     const status = node("p", "practice-status"); status.setAttribute("role", "status");
     const area = node("div", "practice-area");
     selected.forEach(source => {
@@ -310,30 +461,48 @@
     function updateStatus() {
       const completed = selected.filter(source => Progress.isActivityComplete(source.activity.id, 1)).length;
       status.textContent = completed === selected.length
-        ? `Daily practice complete: ${completed} of ${selected.length}. Come back tomorrow for a new mix.`
-        : `${completed} of ${selected.length} practice activities complete.`;
+        ? `Daily quiz complete: ${completed} of ${selected.length}. Come back tomorrow for a new quiz.`
+        : `${completed} of ${selected.length} quiz questions correct.`;
       status.className = completed === selected.length ? "practice-status complete-mark" : "practice-status";
     }
     area.addEventListener("activitycomplete", updateStatus); updateStatus();
     fragment.append(status, area);
     const back = link("Back to course →", `#/course/${encodeURIComponent(course.id)}`); back.className = "button inline-button";
     fragment.append(back);
-    app.replaceChildren(fragment); document.title = `Daily practice: ${course.title} — HelloWordly`;
+    app.replaceChildren(fragment); document.title = `Daily quiz: ${course.title} — HelloWordly`;
+  }
+
+  function renderSandbox() {
+    const fragment = document.createDocumentFragment();
+    const crumbs = node("nav", "breadcrumbs"); crumbs.setAttribute("aria-label", "Breadcrumb"); crumbs.append(link("Home", "#/"), document.createTextNode(" / Sandbox"));
+    fragment.append(crumbs, node("p", "eyebrow", "Open practice"), node("h1", "", "Code sandbox"), node("p", "lede", "Choose a language, write a short program and run it in your browser. Nothing is uploaded or saved."));
+    const controls = node("div", "sandbox-language"); const label = node("label", "", "Language"); const select = node("select", "filter-select");
+    [["python", "Python"], ["csharp", "C#"], ["cpp", "C++"]].forEach(([value, text]) => select.append(new Option(text, value)));
+    label.append(select); controls.append(label); fragment.append(controls);
+    const host = node("div"); host.append(CodeRunner.create({ language: "python" }));
+    select.addEventListener("change", () => { CodeRunner.dispose(); host.replaceChildren(CodeRunner.create({ language: select.value })); });
+    fragment.append(host, node("p", "sandbox-note", "Python uses a Pyodide WebAssembly runtime loaded only when you run Python. C# and C++ support short console examples in the lightweight browser adapter; full toolchains are not downloaded into the page."));
+    app.replaceChildren(fragment); document.title = "Code sandbox — HelloWordly";
   }
 
   async function route() {
     const currentRender = ++renderNumber;
+    CodeRunner.dispose();
     showStatus("Loading…");
     try {
       if (!loadedCourses.length) await initialise();
       if (currentRender !== renderNumber) return;
       const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
       if (!parts.length) renderHome();
+      else if (parts[0] === "sandbox" && parts.length === 1) renderSandbox();
       else if (parts[0] === "course" && parts.length === 2) renderCourse(parts[1]);
-      else if (parts[0] === "course" && parts[2] === "practice" && parts.length === 3) await renderDailyPractice(parts[1], currentRender);
+      else if (parts[0] === "course" && ["quiz", "practice"].includes(parts[2]) && parts.length === 3) await renderDailyQuiz(parts[1], currentRender);
       else if (parts[0] === "course" && parts[2] === "lesson" && parts.length === 4) await renderLesson(parts[1], parts[3], currentRender);
       else throw new Error("This page does not exist.");
-      app.focus({ preventScroll: true }); window.scrollTo(0, 0);
+      const heading = app.querySelector("h1");
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      else app.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
     } catch (error) { if (currentRender === renderNumber) showStatus(error.message || "Something went wrong while loading the content.", true); }
   }
 

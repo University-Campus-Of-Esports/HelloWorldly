@@ -8,6 +8,7 @@
     "Recognise the purpose of common Unreal reflection macros.",
     "Describe the roles of an Actor constructor, BeginPlay and Tick."
   ],
+  "visuals": [{ "id": "damage-event", "kind": "video", "src": "assets/damage-event.webm", "poster": "assets/damage-event.png", "captions": "assets/damage-event.vtt", "alt": "A collision raises a damage event, the health component updates and the user interface shows the new health.", "caption": "A damage event moves through focused Unreal gameplay objects.", "description": "A collision occurs in the game world. Unreal raises a damage event. A health component updates the character's state. The user interface then displays the new health value." }],
   "activities": [
     {
       "id": "cpp-4-1-a1",

@@ -1,0 +1,8 @@
+{
+  "id": "net-4-2", "title": "Troubleshooting a Connection", "introduction": "A layered, evidence-based process makes network faults easier to isolate.", "content": "lesson-4-2.md",
+  "learningOutcomes": ["Apply a basic troubleshooting sequence.", "Recognise common diagnostic commands."],
+  "activities": [
+    { "id": "net-4-2-a1", "type": "multiple-choice", "question": "Which command commonly tests whether an IP host responds across a network?", "options": ["ping", "mkdir", "print", "rename"], "correctIndex": 0, "explanation": "ping sends ICMP echo requests and reports replies, though firewalls may block them." },
+    { "id": "net-4-2-a2", "type": "true-false", "question": "Checking the physical or wireless link is a useful early troubleshooting step.", "correct": true, "explanation": "Starting with power, cables, Wi-Fi association and interface state can reveal simple link problems quickly." }
+  ]
+}

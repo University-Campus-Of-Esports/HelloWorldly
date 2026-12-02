@@ -1,0 +1,7 @@
+{
+  "id": "addressing-and-delivery", "title": "Addressing and Delivery", "description": "Follow frames and packets across local and remote networks.",
+  "lessons": [
+    { "id": "net-3-1", "title": "MAC and IP Addresses", "file": "lesson-3-1.json", "version": 1, "estimatedMinutes": 12 },
+    { "id": "net-3-2", "title": "Subnets and Routing", "file": "lesson-3-2.json", "version": 1, "estimatedMinutes": 12 }
+  ]
+}

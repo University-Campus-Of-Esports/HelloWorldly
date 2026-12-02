@@ -8,7 +8,7 @@ Review the behaviour and design, not the author. Comments should be specific and
 
 A merge combines histories. A **merge conflict** occurs when Git cannot determine how overlapping changes should combine. Read both intentions and construct the correct final code; choosing one side blindly may discard valid work. Run tests after resolving a conflict.
 
-Avoid formatting an entire project inside an unrelated feature, because mechanical noise hides meaningful changes. Agree on automated formatting and conventions so reviews can focus on behaviour.
+Avoid formatting every file inside an unrelated change, because mechanical noise hides meaningful edits. Agree on automated formatting and conventions so reviews can focus on behaviour.
 
 ## Shared responsibility
 

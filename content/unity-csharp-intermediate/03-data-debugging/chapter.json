@@ -1,0 +1,1 @@
+{"id":"data-events","title":"Data and Events","description":"Separate reusable data from behaviour and communicate with events.","lessons":[{"id":"unity-int-3-1","title":"ScriptableObject Data","file":"lesson-3-1.json","version":1,"estimatedMinutes":12},{"id":"unity-int-3-2","title":"Events and UnityEvent","file":"lesson-3-2.json","version":1,"estimatedMinutes":12}]}

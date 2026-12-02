@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.333
+Label example: emails
+
+2
+00:00:01.333 --> 00:00:02.666
+Train model: on patterns
+
+3
+00:00:02.666 --> 00:00:03.999
+Check with: unseen emails
+
+4
+00:00:03.999 --> 00:00:05.332
+Classify a: new email

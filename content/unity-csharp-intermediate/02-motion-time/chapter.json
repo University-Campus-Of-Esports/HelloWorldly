@@ -1,0 +1,1 @@
+{"id":"motion-time","title":"Motion and Time","description":"Use vectors, rotations and frame timing deliberately.","lessons":[{"id":"unity-int-2-1","title":"Vectors and Quaternions","file":"lesson-2-1.json","version":1,"estimatedMinutes":12},{"id":"unity-int-2-2","title":"Update and FixedUpdate","file":"lesson-2-2.json","version":1,"estimatedMinutes":12}]}

@@ -1,0 +1,7 @@
+{
+  "id": "layers-and-protocols", "title": "Layers and Protocols", "description": "See how layered rules divide communication into manageable jobs.",
+  "lessons": [
+    { "id": "net-2-1", "title": "Why Networks Use Layers", "file": "lesson-2-1.json", "version": 1, "estimatedMinutes": 10 },
+    { "id": "net-2-2", "title": "TCP, UDP and Ports", "file": "lesson-2-2.json", "version": 1, "estimatedMinutes": 12 }
+  ]
+}

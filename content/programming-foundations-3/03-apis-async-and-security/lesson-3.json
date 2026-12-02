@@ -4,6 +4,7 @@
   "introduction": "Network APIs introduce latency, partial failure and untrusted data.",
   "content": "lesson-3.md",
   "learningOutcomes": ["Describe a request-response API interaction.", "Explain why asynchronous work must handle failure and cancellation.", "Apply basic validation, least-privilege and secret-handling rules."],
+  "visuals": [{ "id": "api-request", "kind": "video", "src": "assets/api-request.webm", "poster": "assets/api-request.png", "captions": "assets/api-request.vtt", "alt": "A weather app sends a city to an API, which validates it, reads weather data and returns JSON.", "caption": "A weather request crosses several clear system boundaries.", "description": "The app sends a city name. The API validates the request. A service reads the relevant weather data. The API returns a structured JSON response to the app." }],
   "activities": [
     { "id": "pf3-3-a1", "type": "multiple-choice", "question": "Where should an API key normally be stored?", "options": ["In protected configuration outside committed source", "Inside a public repository", "In a lesson screenshot", "In every error message"], "correctIndex": 0, "explanation": "Secrets should be supplied through protected configuration and never committed or exposed to users." },
     { "id": "pf3-3-a2", "type": "true-false", "question": "A successful network request is guaranteed to complete immediately.", "correct": false, "explanation": "Networks have latency and may time out, disconnect or return an error." },

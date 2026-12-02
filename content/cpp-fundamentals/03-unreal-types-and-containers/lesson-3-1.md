@@ -14,9 +14,10 @@ The `TEXT` macro creates an Unreal-compatible string literal:
 FString PlayerName = TEXT("Ari");
 FName WeaponSocket = TEXT("WeaponSocket");
 FText StartLabel = FText::FromString(TEXT("Start Game"));
+UE_LOG(LogTemp, Log, TEXT("Player: %s"), *PlayerName);
 ```
 
-`FText::FromString` is useful for text created at runtime, but a hard-coded user-interface phrase should normally use Unreal's localisation-aware text macros or editor properties in production code.
+`FText::FromString` is useful for text created at runtime. In production, hard-coded interface text should normally use Unreal's localisation-aware text macros or editor properties.
 
 ## Formatting and logging
 

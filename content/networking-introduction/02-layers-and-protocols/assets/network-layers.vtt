@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.333
+Application: HTTP message
+
+2
+00:00:01.333 --> 00:00:02.666
+Transport: TCP delivery
+
+3
+00:00:02.666 --> 00:00:03.999
+Internet: IP routing
+
+4
+00:00:03.999 --> 00:00:05.332
+Link: Wi-Fi or Ethernet

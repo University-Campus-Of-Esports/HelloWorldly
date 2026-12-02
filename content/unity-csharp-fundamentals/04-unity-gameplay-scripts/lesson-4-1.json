@@ -8,6 +8,7 @@
     "Use Time.deltaTime for frame-rate-independent change.",
     "Choose FixedUpdate for Rigidbody physics work."
   ],
+  "visuals": [{ "id": "coin-collection", "kind": "video", "src": "assets/coin-collection.webm", "poster": "assets/coin-collection.png", "captions": "assets/coin-collection.vtt", "alt": "A player enters a coin trigger, the script checks its tag, increases the score and removes the coin.", "caption": "A familiar coin pickup shows Unity's event-driven flow.", "description": "The player enters a trigger collider. A script checks that the other object has the coin tag. The score increases, and the collected coin object is removed from the scene." }],
   "activities": [
     {
       "id": "unity-cs-4-1-a1",

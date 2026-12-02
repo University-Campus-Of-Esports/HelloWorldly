@@ -1,0 +1,1 @@
+{"id":"gameplay-objects","title":"Gameplay Objects","description":"Compose actors with components and Unreal reflection.","lessons":[{"id":"unreal-int-1-1","title":"Actor Components and Ownership","file":"lesson-1-1.json","version":1,"estimatedMinutes":12},{"id":"unreal-int-1-2","title":"Reflection and Interfaces","file":"lesson-1-2.json","version":1,"estimatedMinutes":12}]}

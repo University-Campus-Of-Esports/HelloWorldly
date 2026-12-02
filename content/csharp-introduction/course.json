@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-introduction",
+  "title": "Introduction to C#",
+  "icon": "🔷",
+  "description": "Learn core C# syntax, the .NET ecosystem and the libraries used by modern applications.",
+  "overview": "Build a clear language foundation before working with Unity. You will practise values, control flow, methods, collections, classes and errors, then see how C# connects to .NET, ASP.NET Core, desktop apps and Unity.",
+  "categories": ["programming"],
+  "topics": ["c#", ".net", "programming", "object-oriented programming", "standard libraries"],
+  "difficulty": "beginner",
+  "series": { "id": "csharp", "part": 1, "label": "I" },
+  "estimatedMinutes": 180,
+  "prerequisites": ["programming-foundations-1"],
+  "tools": [".net", "c# editor"],
+  "status": "published",
+  "furtherStudy": [
+    { "title": "Microsoft C# guide", "description": "Official language tutorials and reference material.", "url": "https://learn.microsoft.com/en-us/dotnet/csharp/" },
+    { "title": ".NET API browser", "description": "Explore the Base Class Library and other .NET APIs.", "url": "https://learn.microsoft.com/en-us/dotnet/api/" },
+    { "title": "Unity C# scripting", "description": "See how Unity builds gameplay APIs on top of C#.", "url": "https://docs.unity3d.com/Manual/CreatingAndUsingScripts.html" }
+  ],
+  "chapters": [
+    { "id": "csharp-language-shape", "manifest": "01-language-shape/chapter.json" },
+    { "id": "csharp-types-control", "manifest": "02-types-control/chapter.json" },
+    { "id": "csharp-collections-oop", "manifest": "03-collections-oop/chapter.json" },
+    { "id": "csharp-dotnet-ecosystem", "manifest": "04-dotnet-ecosystem/chapter.json" },
+    { "id": "csharp-practice", "manifest": "05-practice/chapter.json" }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "file": "content/networking-introduction/04-web-and-diagnostics/lesson-4-2.md",
+    "block": 1,
+    "expectedOutput": "93.184.216.34\n"
+  },
+  {
+    "file": "content/programming-foundations-1/01-programs-and-problems/lesson-1.md",
+    "block": 1,
+    "expectedOutput": "12.0\n"
+  },
+  {
+    "file": "content/programming-foundations-1/03-control-and-functions/lesson-3.md",
+    "block": 1,
+    "expectedOutput": "Freezing\n"
+  },
+  {
+    "file": "content/programming-foundations-1/03-control-and-functions/lesson-3.md",
+    "block": 2,
+    "expectedOutput": "Valid answer: 42\n"
+  },
+  {
+    "file": "content/programming-foundations-1/05-input-text-and-validation/lesson-5.md",
+    "block": 1,
+    "expectedOutput": "Accepted age: 27\n"
+  },
+  {
+    "file": "content/programming-foundations-1/05-input-text-and-validation/lesson-6.md",
+    "block": 1,
+    "expectedOutput": "Goodbye\n"
+  },
+  {
+    "file": "content/programming-foundations-1/05-input-text-and-validation/lesson-6.md",
+    "block": 2,
+    "expectedOutput": "Score: 8 of 10\n"
+  },
+  {
+    "file": "content/programming-foundations-1/06-collections-and-state/lesson-7.md",
+    "block": 1,
+    "expectedOutput": "8\n"
+  },
+  {
+    "file": "content/programming-foundations-1/07-developer-tools-and-capstone/lesson-10.md",
+    "block": 1,
+    "expectedOutput": "Average: 8.333333333333334\n"
+  },
+  {
+    "file": "content/programming-foundations-2/03-errors-files-and-modules/lesson-3.md",
+    "block": 1,
+    "expectedOutput": "Tasks available: 0\n"
+  },
+  {
+    "file": "content/programming-foundations-3/01-algorithms-and-complexity/lesson-1.md",
+    "block": 1,
+    "expectedOutput": "3\n2\n1\n"
+  }
+]

@@ -10,7 +10,7 @@ Only retry operations that are idempotent or protected by an idempotency key.
 
 A circuit breaker stops sending requests after repeated failures, then probes for recovery later. Bulkheads allocate separate resource limits so one failing dependency cannot consume every worker or connection. Rate limits protect finite capacity.
 
-Graceful degradation preserves a smaller useful experience: show cached catalogue data when recommendations are unavailable, but do not pretend a payment succeeded when its result is unknown.
+Graceful degradation preserves a smaller useful experience. Show cached catalogue data when recommendations are unavailable. However, do not claim a payment succeeded when its result is unknown.
 
 ## Observe and recover
 

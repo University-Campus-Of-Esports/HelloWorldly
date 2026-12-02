@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "networking-introduction",
+  "title": "Introduction to Computer Networks",
+  "icon": "🌐",
+  "description": "Learn how devices communicate, from local networks and addressing to routing, web protocols and basic security.",
+  "overview": "This beginner course follows data as it moves between devices. You will meet network hardware, layered protocols, IP and MAC addresses, switches and routers, DNS, HTTP, common diagnostic tools and essential security habits. No prior networking experience is required.",
+  "categories": ["computer networking"],
+  "topics": ["python", "computer networks", "internet", "network security"],
+  "difficulty": "beginner",
+  "series": { "id": "networking", "part": 1, "label": "I" },
+  "estimatedMinutes": 110,
+  "prerequisites": ["programming-foundations-1"],
+  "tools": ["web browser", "terminal", "Python 3"],
+  "status": "published",
+  "furtherStudy": [
+    { "title": "Cisco Networking Basics", "url": "https://www-cloud.cisco.com/site/us/en/learn/topics/small-business/networking-basics.html", "description": "A practical introduction to networks, switches, routers and wireless access." },
+    { "title": "MDN: How the Web works", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works", "description": "A practical overview of browsers, DNS, HTTP and servers." }
+  ],
+  "chapters": [
+    { "id": "network-basics", "manifest": "01-network-basics/chapter.json" },
+    { "id": "layers-and-protocols", "manifest": "02-layers-and-protocols/chapter.json" },
+    { "id": "addressing-and-delivery", "manifest": "03-addressing-and-delivery/chapter.json" },
+    { "id": "web-and-diagnostics", "manifest": "04-web-and-diagnostics/chapter.json" },
+    { "id": "network-security", "manifest": "05-network-security/chapter.json" }
+  ]
+}

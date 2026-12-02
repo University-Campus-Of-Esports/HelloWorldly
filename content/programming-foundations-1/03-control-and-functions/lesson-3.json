@@ -8,6 +8,8 @@
     "Choose between count-controlled and condition-controlled loops.",
     "Describe parameters, return values and function responsibilities."
   ],
+  "keyTerms": [{ "term": "Branch", "definition": "A path selected by a condition." }, { "term": "Loop", "definition": "A structure that repeats instructions." }, { "term": "Function", "definition": "A named, reusable operation." }],
+  "visuals": [{ "id": "branching", "kind": "image", "src": "assets/branching.png", "alt": "A health condition branches to keep playing when true or show game over when false.", "caption": "A condition selects one of two paths.", "description": "The program checks whether health is greater than zero. If the condition is true, play continues. If it is false, the program shows game over." }],
   "activities": [
     {
       "id": "pf1-3-a1",

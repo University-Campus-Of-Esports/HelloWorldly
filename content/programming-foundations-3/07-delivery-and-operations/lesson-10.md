@@ -1,19 +1,19 @@
-## Design the system
+## Trace a request safely
 
-Build a small networked catalogue, booking service, collaborative quiz or telemetry processor. Define users, trust boundaries, data ownership and measurable functional and quality requirements.
+Imagine a booking service receiving a request to reserve a room. The request is untrusted data. Validate its shape and values before using it. Then authenticate the caller and check whether they may perform the action.
 
-Include a relational data model with constraints and at least one atomic multi-step update. Expose a documented API. Protect untrusted input with validation and parameterised queries. Identify authentication needs and apply least privilege.
+Validation and authorisation answer different questions. Valid input can still request an action that the caller is not allowed to perform.
 
-## Design failure behaviour
+## Protect the state change
 
-Choose timeouts and bounded retry only where safe. Make a write operation idempotent or explain how duplicate effects are prevented. Define cancellation and concurrency ownership. Demonstrate one failure scenario without corrupting state.
+The availability check and reservation should act as one atomic operation. Otherwise two requests could both observe the room as available and create conflicting bookings.
 
-Use unit tests for policy, integration tests for database and API contracts, and a small end-to-end suite. Measure one meaningful performance characteristic with representative data before and after any optimisation.
+Retries also need care. If a response is lost, the caller may repeat a request that already succeeded. An idempotency key can help the service recognise the repeat and return the earlier result without creating a second booking.
 
-## Deliver evidence
+## Observe without leaking
 
-Create an automated pipeline that validates and builds a reproducible artifact. Document configuration without committing secrets. Add structured logs, a small metric set and a correlation identifier. Describe deployment, rollback and data migration.
+Structured logs can record a request identifier, outcome and duration. Metrics can show error rate and response time. Neither should expose passwords, access tokens or unnecessary personal information.
 
-The final report should map evidence to each requirement. Include an architecture diagram, threat assumptions, test results, performance method, known limitations and operational runbook. Explain at least two trade-offs where improving one quality cost another.
+When an alert occurs, these signals help answer what failed, how many requests were affected and when the behaviour changed. A recovery plan should also state when to retry, roll back or restore data.
 
-The goal is not production scale. It is demonstrating that you can reason across algorithms, data, concurrency, security, delivery and operations while keeping the system small enough to understand completely.
+This final review connects the advanced concepts through one scenario and its in-app questions. It does not require an external system or written report.

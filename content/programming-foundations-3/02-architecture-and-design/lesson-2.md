@@ -8,10 +8,12 @@ An order-total rule is core policy. A web page, database and payment provider ar
 
 Define a boundary using an interface owned by the code that needs the capability:
 
-```text
-interface OrderRepository
-    findOrder(id)
-    saveOrder(order)
+```python
+from typing import Protocol
+
+class OrderRepository(Protocol):
+    def find_order(self, order_id): ...
+    def save_order(self, order): ...
 ```
 
 The core operation depends on this abstraction. A database adapter implements it. Tests can use an in-memory implementation. This **dependency inversion** keeps policy from depending directly on a volatile external detail.

@@ -1,0 +1,1 @@
+{"id":"cpp-types-control","title":"Types and Control Flow","description":"Use values, conditions, loops and references safely.","lessons":[{"id":"cpp-intro-2-1","title":"Types, Variables and References","file":"lesson-2-1.json","version":1,"estimatedMinutes":12},{"id":"cpp-intro-2-2","title":"Conditions and Loops","file":"lesson-2-2.json","version":1,"estimatedMinutes":12}]}

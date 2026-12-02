@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.333
+Collision: occurs
+
+2
+00:00:01.333 --> 00:00:02.666
+Damage event: is raised
+
+3
+00:00:02.666 --> 00:00:03.999
+Health component: updates
+
+4
+00:00:03.999 --> 00:00:05.332
+UI shows: new health

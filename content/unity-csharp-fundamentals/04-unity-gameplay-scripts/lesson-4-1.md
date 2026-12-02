@@ -1,20 +1,23 @@
 ## Initialising a component
 
+{{visual:coin-collection}}
+
 Unity invokes specially named `MonoBehaviour` methods, often called event functions or messages. You do not call them to run the normal lifecycle.
 
 `Awake` runs when Unity loads an active script instance. Use it to establish the component's own state and cache local references. `Start` runs before the component's first `Update`, provided the component is enabled. It is useful for setup that expects other active objects to have completed `Awake`.
 
-```csharp
-private Rigidbody body;
+```csharp-static
+private float startupTime;
 
 private void Awake()
 {
-    body = GetComponent<Rigidbody>();
+    startupTime = 0f;
+    Debug.Log("Awake: state initialised");
 }
 
 private void Start()
 {
-    Debug.Log("Player ready");
+    Debug.Log($"Start: timer is {startupTime}");
 }
 ```
 

@@ -1,0 +1,10 @@
+{
+  "id": "net-3-2", "title": "Subnets and Routing", "introduction": "Subnet information tells a host whether to deliver locally or send a packet to a router.", "content": "lesson-3-2.md",
+  "learningOutcomes": ["Explain the purpose of a subnet prefix.", "Describe the role of a default gateway."],
+  "keyTerms": [{ "term": "Subnet prefix", "definition": "The leading address bits that identify an IP network." }, { "term": "Default gateway", "definition": "The router used to reach other networks." }],
+  "visuals": [{ "id": "local-or-remote", "kind": "image", "src": "assets/local-or-remote.png", "alt": "A host compares the destination subnet and sends traffic locally or to a gateway.", "caption": "The subnet check decides the next delivery step.", "description": "The host reads the destination IP address and compares its subnet prefix. A local destination is contacted directly. A remote destination is sent to the default gateway." }],
+  "activities": [
+    { "id": "net-3-2-a1", "type": "multiple-choice", "question": "Where does a host normally send a packet for a remote network?", "options": ["Its default gateway", "Its own loopback interface only", "Every switch at once", "The DNS root server"], "correctIndex": 0, "explanation": "The default gateway is the router used when no more specific local route matches." },
+    { "id": "net-3-2-a2", "type": "true-false", "question": "A subnet prefix identifies the network portion of an IP address.", "correct": true, "explanation": "The prefix length states how many leading address bits identify the network." }
+  ]
+}

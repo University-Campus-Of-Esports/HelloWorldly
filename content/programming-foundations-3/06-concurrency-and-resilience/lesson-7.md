@@ -14,4 +14,4 @@ Atomic operations provide indivisible updates for limited cases. Immutable data 
 
 Concurrent tasks need ownership, cancellation and error propagation. Do not start background work that nobody observes or can stop. A parent operation should know when its child tasks finish and what happens if one fails.
 
-Test concurrency with repeated and stressed scenarios, but recognise that timing tests cannot prove safety. Prefer designs whose invariants can be reasoned about: minimise shared mutable state, keep critical sections small and use established concurrency primitives rather than custom flags. Document whether operations are thread-safe and which component owns each changing value.
+Test concurrency with repeated and stressed scenarios, but recognise that timing tests cannot prove safety. Prefer designs whose rules are easy to reason about. Minimise shared mutable state and keep critical sections small. Use established concurrency tools rather than custom flags. Document whether operations are thread-safe and which component owns each changing value.

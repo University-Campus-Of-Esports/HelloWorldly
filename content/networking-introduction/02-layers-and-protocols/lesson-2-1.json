@@ -1,0 +1,10 @@
+{
+  "id": "net-2-1", "title": "Why Networks Use Layers", "introduction": "Layered models separate network communication into jobs that can evolve independently.", "content": "lesson-2-1.md",
+  "learningOutcomes": ["Explain the benefit of layered networking.", "Relate application, transport, Internet and link layers."],
+  "keyTerms": [{ "term": "Protocol", "definition": "An agreed set of rules for communication." }, { "term": "Layer", "definition": "A group of related networking responsibilities." }],
+  "visuals": [{ "id": "network-layers", "kind": "video", "src": "assets/network-layers.webm", "poster": "assets/network-layers.png", "captions": "assets/network-layers.vtt", "alt": "An HTTP message passes through application, transport, Internet and link layers.", "caption": "Each network layer handles one part of communication.", "description": "The application layer creates an HTTP message. TCP handles transport delivery. IP handles routing between networks. Wi-Fi or Ethernet carries the data across a local link." }],
+  "activities": [
+    { "id": "net-2-1-a1", "type": "multiple-choice", "question": "Why are networking functions divided into layers?", "options": ["To separate responsibilities and improve interoperability", "To make every packet physically larger", "To prevent standards from being used", "To remove the need for addresses"], "correctIndex": 0, "explanation": "Layers give each part a clear responsibility and allow compatible implementations to work together." },
+    { "id": "net-2-1-a2", "type": "true-false", "question": "HTTP is commonly described as an application-layer protocol.", "correct": true, "explanation": "HTTP defines web requests and responses at the application layer." }
+  ]
+}

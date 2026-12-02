@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "cpp-introduction",
+  "title": "Introduction to C++",
+  "icon": "🔧",
+  "description": "Learn core C++ syntax, the standard library and the ecosystem behind Unreal and other native software.",
+  "overview": "Build a language foundation before working with Unreal Engine. You will practise values, control flow, functions, references, classes, containers and standard-library tools, then connect them to Unreal, embedded systems and performance-focused software.",
+  "categories": ["programming"],
+  "topics": ["c++", "programming", "standard library", "memory", "object-oriented programming"],
+  "difficulty": "beginner",
+  "series": { "id": "cpp", "part": 1, "label": "I" },
+  "estimatedMinutes": 180,
+  "prerequisites": ["programming-foundations-1"],
+  "tools": ["c++ compiler", "c++ editor"],
+  "status": "published",
+  "furtherStudy": [
+    { "title": "cppreference language", "description": "Detailed reference for C++ language features.", "url": "https://en.cppreference.com/w/cpp/language" },
+    { "title": "cppreference standard library", "description": "Reference for containers, algorithms, strings and utilities.", "url": "https://en.cppreference.com/w/cpp/standard_library" },
+    { "title": "Unreal C++ programming", "description": "Epic's guide to applying C++ inside Unreal Engine.", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine" }
+  ],
+  "chapters": [
+    { "id": "cpp-language-shape", "manifest": "01-language-shape/chapter.json" },
+    { "id": "cpp-types-control", "manifest": "02-types-control/chapter.json" },
+    { "id": "cpp-standard-library", "manifest": "03-std-library/chapter.json" },
+    { "id": "cpp-ecosystem", "manifest": "04-ecosystem/chapter.json" },
+    { "id": "cpp-practice", "manifest": "05-practice/chapter.json" }
+  ]
+}

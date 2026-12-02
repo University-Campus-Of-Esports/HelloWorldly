@@ -14,6 +14,6 @@ Give the format a version. Validate loaded values and provide a migration or saf
 
 ## Building and testing
 
-Editor play mode is not the final runtime. Create a development build early and inspect its logs. Check scene inclusion, input devices, resolution, file paths and platform-specific behaviour. Profile a representative build rather than relying only on editor performance.
+Editor play mode is not the final runtime. A development build can reveal different logs, input behaviour, resolution, file paths and platform-specific behaviour. Representative runtime measurements are more reliable than editor performance alone.
 
 Before sharing, remove secrets and test on a clean machine or account. Record the Unity version, target platform and exact build steps so the result can be reproduced.

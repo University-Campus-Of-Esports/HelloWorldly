@@ -1,0 +1,1 @@
+{"id":"performance-debugging","title":"Performance and Debugging","description":"Spot expensive work and make diagnostics useful.","lessons":[{"id":"unity-int-4-1","title":"Allocations and the Profiler","file":"lesson-4-1.json","version":1,"estimatedMinutes":12},{"id":"unity-int-4-2","title":"Assertions and Log Levels","file":"lesson-4-2.json","version":1,"estimatedMinutes":12}]}
