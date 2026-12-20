@@ -2,7 +2,7 @@
   "use strict";
 
   const cache = new Map();
-  const CONTENT_VERSION = "11";
+  const CONTENT_VERSION = "12";
 
   function resolve(path, base) {
     return new URL(path, base || document.baseURI).href;
