@@ -74,6 +74,7 @@ function validateActivity(activity, lessonFile) {
   } else if (activity.type === "ordering") {
     const itemIds = Array.isArray(activity.items) ? activity.items.map(item => item.id) : [];
     if (itemIds.length < 2 || new Set(itemIds).size !== itemIds.length) fail(lessonFile, `activity ${activity.id} needs unique ordering items`);
+    if (!Array.isArray(activity.items) || activity.items.some(item => typeof item.text !== "string" || !item.text.trim())) fail(lessonFile, `activity ${activity.id} ordering items need a text field`);
     if (!Array.isArray(activity.correctOrder) || activity.correctOrder.length !== itemIds.length || activity.correctOrder.some(id => !itemIds.includes(id))) fail(lessonFile, `activity ${activity.id} correctOrder must contain every item exactly once`);
     if (itemIds.every((id, index) => id === activity.correctOrder[index])) fail(lessonFile, `activity ${activity.id} starts in the correct order`);
   }

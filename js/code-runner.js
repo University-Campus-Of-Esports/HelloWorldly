@@ -20,7 +20,7 @@
     return result;
   }
   function workerFor(key) {
-    if (!workers.has(key)) workers.set(key, new Worker("js/code-worker.js?v=11", { type: "module" }));
+    if (!workers.has(key)) workers.set(key, new Worker("js/code-worker.js?v=12", { type: "module" }));
     return workers.get(key);
   }
   function stopWorker(key, reason = "Execution stopped.") {
